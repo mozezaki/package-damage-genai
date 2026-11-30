@@ -1,0 +1,26 @@
+# Local environment and credentials
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+# Datasets and generated outputs
+data/**
+!data/.gitkeep
+outputs/**
+!outputs/.gitkeep
+models/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.zip
+# Local IDE and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
