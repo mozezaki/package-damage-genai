@@ -7,7 +7,7 @@ Working deadline: approximately 21 December 2026, based on "in three weeks" on 3
 - Acquire original public data and record source, version and permissions.
 - Inspect an initial 50-image sample before committing to a source.
 - Audit labels, image quality, provenance, duplicates and physical-box groups.
-- Decide whether subtle damage is an evidenced gap; otherwise select a defensible observed gap.
+- Test the proposed confusion between harmless markings/openings and actual cardboard tears/punctures using a development collection. Establish errors before scaling generation.
 - Freeze a valid real split and run real-only / conventional-augmentation pilots.
 Deliverable: data audit figures, frozen manifest, baseline validation metrics.
 
