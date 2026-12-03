@@ -1,0 +1,272 @@
+[
+  {
+    "trial": "graphic_above_damage_label1_seed43",
+    "source_sha256": "268a163d6a581fc58d9d1ab007062506fbf0dd8170d9c8c6a2225339f27e9037",
+    "source_id": "79",
+    "physical_group": "box_079",
+    "source_dimensions": [
+      640,
+      640
+    ],
+    "source_transform": "pad_to_square_then_resize_1024",
+    "edit_strategy": "preserve_real_damage_add_print",
+    "protected_damage_xyxy_normalized": [
+      0.43,
+      0.43,
+      0.82,
+      0.84
+    ],
+    "prohibited_evaluation_fold": "all_until_source_audit",
+    "purpose": "development_feasibility_only",
+    "intended_label": 1,
+    "location": "graphic_above_damage",
+    "seed": 43,
+    "model": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "prompt": "A photograph of a flat brown corrugated cardboard shipping box with a bold black stencil shipping symbol printed directly on the cardboard. An abstract angular geometric logo made of thick black ink lines. The cardboard paper texture shows through the matte printed ink. Flat continuous cardboard, same natural lighting and perspective as the surrounding box.",
+    "negative_prompt": "illustration, cartoon, rendering, plastic, smooth beveled edges, metallic, miniature box, raised geometric frame, glossy, perfectly circular hole, additional hole, additional puncture, torn paper, embossed, raised symbol, 3D object, plastic sticker, glossy ink",
+    "mask_xyxy_normalized": [
+      0.38,
+      0.28,
+      0.58,
+      0.42
+    ],
+    "mask_polygon_pixels": [
+      [
+        403,
+        333
+      ],
+      [
+        430,
+        304
+      ],
+      [
+        479,
+        292
+      ],
+      [
+        522,
+        308
+      ],
+      [
+        569,
+        318
+      ],
+      [
+        588,
+        356
+      ],
+      [
+        563,
+        384
+      ],
+      [
+        541,
+        417
+      ],
+      [
+        487,
+        424
+      ],
+      [
+        444,
+        406
+      ],
+      [
+        401,
+        380
+      ]
+    ],
+    "steps": 30,
+    "guidance_scale": 7.5,
+    "strength": 0.99,
+    "padding_mask_crop": 64,
+    "feather_pixels": 4,
+    "generated": true,
+    "acceptance": "accepted_visual_pilot",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.43.0",
+      "transformers": "5.25.0",
+      "accelerate": "1.16.0",
+      "Pillow": "13.0.0",
+      "numpy": "2.5.4"
+    },
+    "scheduler": "EulerDiscreteScheduler",
+    "scheduler_config": {
+      "num_train_timesteps": 1000,
+      "beta_start": 0.00085,
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "trained_betas": null,
+      "prediction_type": "epsilon",
+      "interpolation_type": "linear",
+      "use_karras_sigmas": false,
+      "use_exponential_sigmas": false,
+      "use_beta_sigmas": false,
+      "sigma_min": null,
+      "sigma_max": null,
+      "timestep_spacing": "leading",
+      "timestep_type": "discrete",
+      "steps_offset": 1,
+      "rescale_betas_zero_snr": false,
+      "final_sigmas_type": "zero",
+      "_use_default_values": [
+        "timestep_type",
+        "use_exponential_sigmas",
+        "sigma_min",
+        "rescale_betas_zero_snr",
+        "final_sigmas_type",
+        "sigma_max",
+        "use_beta_sigmas"
+      ],
+      "_class_name": "EulerDiscreteScheduler",
+      "_diffusers_version": "0.21.0.dev0",
+      "clip_sample": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "skip_prk_steps": true
+    },
+    "protected_damage_unchanged": true,
+    "outside_mask_unchanged": true,
+    "output_sha256": "058b4a13eca9222fb3989e7885fee06d222ad4191ed29d7247645cfaf4dd3824",
+    "review_note": "Plausible matte black printed symbol; original visible puncture preserved. Added ink is sharper than low-resolution source; limited to feasibility review. Group/fold assignment and balanced controls required before training.",
+    "training_eligible": false,
+    "reviewer": "assistant_visual_review"
+  },
+  {
+    "trial": "graphic_above_damage_label1_seed44",
+    "source_sha256": "268a163d6a581fc58d9d1ab007062506fbf0dd8170d9c8c6a2225339f27e9037",
+    "source_id": "79",
+    "physical_group": "box_079",
+    "source_dimensions": [
+      640,
+      640
+    ],
+    "source_transform": "pad_to_square_then_resize_1024",
+    "edit_strategy": "preserve_real_damage_add_print",
+    "protected_damage_xyxy_normalized": [
+      0.43,
+      0.43,
+      0.82,
+      0.84
+    ],
+    "prohibited_evaluation_fold": "all_until_source_audit",
+    "purpose": "development_feasibility_only",
+    "intended_label": 1,
+    "location": "graphic_above_damage",
+    "seed": 44,
+    "model": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "prompt": "A photograph of a flat brown corrugated cardboard shipping box with a bold black stencil shipping symbol printed directly on the cardboard. An abstract angular geometric logo made of thick black ink lines. The cardboard paper texture shows through the matte printed ink. Flat continuous cardboard, same natural lighting and perspective as the surrounding box.",
+    "negative_prompt": "illustration, cartoon, rendering, plastic, smooth beveled edges, metallic, miniature box, raised geometric frame, glossy, perfectly circular hole, additional hole, additional puncture, torn paper, embossed, raised symbol, 3D object, plastic sticker, glossy ink",
+    "mask_xyxy_normalized": [
+      0.38,
+      0.28,
+      0.58,
+      0.42
+    ],
+    "mask_polygon_pixels": [
+      [
+        403,
+        333
+      ],
+      [
+        430,
+        304
+      ],
+      [
+        479,
+        292
+      ],
+      [
+        522,
+        308
+      ],
+      [
+        569,
+        318
+      ],
+      [
+        588,
+        356
+      ],
+      [
+        563,
+        384
+      ],
+      [
+        541,
+        417
+      ],
+      [
+        487,
+        424
+      ],
+      [
+        444,
+        406
+      ],
+      [
+        401,
+        380
+      ]
+    ],
+    "steps": 30,
+    "guidance_scale": 7.5,
+    "strength": 0.99,
+    "padding_mask_crop": 64,
+    "feather_pixels": 4,
+    "generated": true,
+    "acceptance": "accepted_visual_pilot",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.43.0",
+      "transformers": "5.25.0",
+      "accelerate": "1.16.0",
+      "Pillow": "13.0.0",
+      "numpy": "2.5.4"
+    },
+    "scheduler": "EulerDiscreteScheduler",
+    "scheduler_config": {
+      "num_train_timesteps": 1000,
+      "beta_start": 0.00085,
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "trained_betas": null,
+      "prediction_type": "epsilon",
+      "interpolation_type": "linear",
+      "use_karras_sigmas": false,
+      "use_exponential_sigmas": false,
+      "use_beta_sigmas": false,
+      "sigma_min": null,
+      "sigma_max": null,
+      "timestep_spacing": "leading",
+      "timestep_type": "discrete",
+      "steps_offset": 1,
+      "rescale_betas_zero_snr": false,
+      "final_sigmas_type": "zero",
+      "_use_default_values": [
+        "timestep_type",
+        "use_exponential_sigmas",
+        "sigma_min",
+        "rescale_betas_zero_snr",
+        "final_sigmas_type",
+        "sigma_max",
+        "use_beta_sigmas"
+      ],
+      "_class_name": "EulerDiscreteScheduler",
+      "_diffusers_version": "0.21.0.dev0",
+      "clip_sample": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "skip_prk_steps": true
+    },
+    "protected_damage_unchanged": true,
+    "outside_mask_unchanged": true,
+    "output_sha256": "ad47e9d40af1599daf9d2f99d4d3e8155ec46cf58b5b1479c9d0a51d678f172a",
+    "review_note": "Plausible matte black printed symbol; original visible puncture preserved. Added ink is sharper than low-resolution source; limited to feasibility review. Group/fold assignment and balanced controls required before training.",
+    "training_eligible": false,
+    "reviewer": "assistant_visual_review"
+  }
+]

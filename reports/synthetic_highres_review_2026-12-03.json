@@ -1,0 +1,510 @@
+[
+  {
+    "trial": "near_graphic_label0_seed43",
+    "source_sha256": "fa90563e5d12c5325f166fe5e8ed62dd20807b66e8c61546e7aa7a1e8cef5807",
+    "source_id": "mytv_highres",
+    "physical_group": "external_mytv_001",
+    "source_dimensions": [
+      4032,
+      3024
+    ],
+    "source_transform": "pad_to_square_then_resize_1024",
+    "prohibited_evaluation_fold": "all_until_source_audit",
+    "purpose": "development_feasibility_only",
+    "intended_label": 0,
+    "location": "near_graphic",
+    "seed": 43,
+    "model": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "prompt": "Photograph of the same intact printed cardboard carton. Preserve the existing blue and yellow ink and paper texture. A flat continuous closed cardboard surface, natural camera lighting.",
+    "negative_prompt": "illustration, cartoon, rendering, plastic, smooth beveled edges, metallic, miniature box, raised geometric frame, glossy, perfectly circular hole, hole, puncture, tear, open cavity, ripped paper, tiny room, box inside a box, square tunnel, rectangular cavity, smooth interior walls, thick foam, clean cutout, folded miniature carton",
+    "mask_xyxy_normalized": [
+      0.63,
+      0.56,
+      0.78,
+      0.71
+    ],
+    "mask_polygon_pixels": [
+      [
+        656,
+        623
+      ],
+      [
+        676,
+        592
+      ],
+      [
+        713,
+        580
+      ],
+      [
+        745,
+        596
+      ],
+      [
+        780,
+        607
+      ],
+      [
+        794,
+        647
+      ],
+      [
+        776,
+        678
+      ],
+      [
+        759,
+        713
+      ],
+      [
+        719,
+        721
+      ],
+      [
+        687,
+        701
+      ],
+      [
+        654,
+        673
+      ]
+    ],
+    "steps": 30,
+    "guidance_scale": 7.5,
+    "strength": 0.99,
+    "padding_mask_crop": 64,
+    "feather_pixels": 4,
+    "generated": true,
+    "acceptance": "label_valid_control",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.43.0",
+      "transformers": "5.25.0",
+      "accelerate": "1.16.0",
+      "Pillow": "13.0.0",
+      "numpy": "2.5.4"
+    },
+    "scheduler": "EulerDiscreteScheduler",
+    "scheduler_config": {
+      "num_train_timesteps": 1000,
+      "beta_start": 0.00085,
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "trained_betas": null,
+      "prediction_type": "epsilon",
+      "interpolation_type": "linear",
+      "use_karras_sigmas": false,
+      "use_exponential_sigmas": false,
+      "use_beta_sigmas": false,
+      "sigma_min": null,
+      "sigma_max": null,
+      "timestep_spacing": "leading",
+      "timestep_type": "discrete",
+      "steps_offset": 1,
+      "rescale_betas_zero_snr": false,
+      "final_sigmas_type": "zero",
+      "_use_default_values": [
+        "use_exponential_sigmas",
+        "rescale_betas_zero_snr",
+        "sigma_min",
+        "use_beta_sigmas",
+        "sigma_max",
+        "timestep_type",
+        "final_sigmas_type"
+      ],
+      "_class_name": "EulerDiscreteScheduler",
+      "_diffusers_version": "0.21.0.dev0",
+      "clip_sample": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "skip_prk_steps": true
+    },
+    "outside_mask_unchanged": true,
+    "output_sha256": "7312f964aa8125d83ff28cf36bfb5c800fc749cd018bfe213ec63f2b93e60cba",
+    "review_note": "Continuous printed cardboard; altered lettering, no visible through-hole. Held out of training.",
+    "training_eligible": false,
+    "reviewer": "assistant_visual_review"
+  },
+  {
+    "trial": "near_graphic_label1_seed43",
+    "source_sha256": "fa90563e5d12c5325f166fe5e8ed62dd20807b66e8c61546e7aa7a1e8cef5807",
+    "source_id": "mytv_highres",
+    "physical_group": "external_mytv_001",
+    "source_dimensions": [
+      4032,
+      3024
+    ],
+    "source_transform": "pad_to_square_then_resize_1024",
+    "prohibited_evaluation_fold": "all_until_source_audit",
+    "purpose": "development_feasibility_only",
+    "intended_label": 1,
+    "location": "near_graphic",
+    "seed": 43,
+    "model": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "prompt": "Photograph of a real puncture through the printed cardboard wall. A small jagged black opening with thin torn paper fibers and irregular crushed corrugated edges. Dark empty interior barely visible through the slit, torn colored printed paper still attached to the brown cardboard. Match the existing blue and yellow print, worn paper texture and camera lighting.",
+    "negative_prompt": "illustration, cartoon, rendering, plastic, smooth beveled edges, metallic, miniature box, raised geometric frame, glossy, perfectly circular hole, tiny room, box inside a box, square tunnel, rectangular cavity, smooth interior walls, thick foam, clean cutout, folded miniature carton",
+    "mask_xyxy_normalized": [
+      0.63,
+      0.56,
+      0.78,
+      0.71
+    ],
+    "mask_polygon_pixels": [
+      [
+        656,
+        623
+      ],
+      [
+        676,
+        592
+      ],
+      [
+        713,
+        580
+      ],
+      [
+        745,
+        596
+      ],
+      [
+        780,
+        607
+      ],
+      [
+        794,
+        647
+      ],
+      [
+        776,
+        678
+      ],
+      [
+        759,
+        713
+      ],
+      [
+        719,
+        721
+      ],
+      [
+        687,
+        701
+      ],
+      [
+        654,
+        673
+      ]
+    ],
+    "steps": 30,
+    "guidance_scale": 7.5,
+    "strength": 0.99,
+    "padding_mask_crop": 64,
+    "feather_pixels": 4,
+    "generated": true,
+    "acceptance": "rejected",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.43.0",
+      "transformers": "5.25.0",
+      "accelerate": "1.16.0",
+      "Pillow": "13.0.0",
+      "numpy": "2.5.4"
+    },
+    "scheduler": "EulerDiscreteScheduler",
+    "scheduler_config": {
+      "num_train_timesteps": 1000,
+      "beta_start": 0.00085,
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "trained_betas": null,
+      "prediction_type": "epsilon",
+      "interpolation_type": "linear",
+      "use_karras_sigmas": false,
+      "use_exponential_sigmas": false,
+      "use_beta_sigmas": false,
+      "sigma_min": null,
+      "sigma_max": null,
+      "timestep_spacing": "leading",
+      "timestep_type": "discrete",
+      "steps_offset": 1,
+      "rescale_betas_zero_snr": false,
+      "final_sigmas_type": "zero",
+      "_use_default_values": [
+        "use_exponential_sigmas",
+        "rescale_betas_zero_snr",
+        "sigma_min",
+        "use_beta_sigmas",
+        "sigma_max",
+        "timestep_type",
+        "final_sigmas_type"
+      ],
+      "_class_name": "EulerDiscreteScheduler",
+      "_diffusers_version": "0.21.0.dev0",
+      "clip_sample": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "skip_prk_steps": true
+    },
+    "outside_mask_unchanged": true,
+    "output_sha256": "48726cc7e50f6a7f4fd373a68ce72085a03ca0544a221270d8ee1b05caecab0e",
+    "review_note": "Printed region has no hole; unlettered region has an ambiguous paper flap with a strong blue halo. Not a reliable through-puncture label.",
+    "training_eligible": false,
+    "reviewer": "assistant_visual_review"
+  },
+  {
+    "trial": "plain_label0_seed43",
+    "source_sha256": "fa90563e5d12c5325f166fe5e8ed62dd20807b66e8c61546e7aa7a1e8cef5807",
+    "source_id": "mytv_highres",
+    "physical_group": "external_mytv_001",
+    "source_dimensions": [
+      4032,
+      3024
+    ],
+    "source_transform": "pad_to_square_then_resize_1024",
+    "prohibited_evaluation_fold": "all_until_source_audit",
+    "purpose": "development_feasibility_only",
+    "intended_label": 0,
+    "location": "plain",
+    "seed": 43,
+    "model": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "prompt": "Photograph of the same intact printed cardboard carton. Preserve the existing blue and yellow ink and paper texture. A flat continuous closed cardboard surface, natural camera lighting.",
+    "negative_prompt": "illustration, cartoon, rendering, plastic, smooth beveled edges, metallic, miniature box, raised geometric frame, glossy, perfectly circular hole, hole, puncture, tear, open cavity, ripped paper, tiny room, box inside a box, square tunnel, rectangular cavity, smooth interior walls, thick foam, clean cutout, folded miniature carton",
+    "mask_xyxy_normalized": [
+      0.22,
+      0.39,
+      0.37,
+      0.54
+    ],
+    "mask_polygon_pixels": [
+      [
+        236,
+        449
+      ],
+      [
+        256,
+        418
+      ],
+      [
+        293,
+        406
+      ],
+      [
+        325,
+        422
+      ],
+      [
+        360,
+        433
+      ],
+      [
+        374,
+        473
+      ],
+      [
+        356,
+        504
+      ],
+      [
+        339,
+        539
+      ],
+      [
+        299,
+        547
+      ],
+      [
+        267,
+        527
+      ],
+      [
+        234,
+        499
+      ]
+    ],
+    "steps": 30,
+    "guidance_scale": 7.5,
+    "strength": 0.99,
+    "padding_mask_crop": 64,
+    "feather_pixels": 4,
+    "generated": true,
+    "acceptance": "rejected",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.43.0",
+      "transformers": "5.25.0",
+      "accelerate": "1.16.0",
+      "Pillow": "13.0.0",
+      "numpy": "2.5.4"
+    },
+    "scheduler": "EulerDiscreteScheduler",
+    "scheduler_config": {
+      "num_train_timesteps": 1000,
+      "beta_start": 0.00085,
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "trained_betas": null,
+      "prediction_type": "epsilon",
+      "interpolation_type": "linear",
+      "use_karras_sigmas": false,
+      "use_exponential_sigmas": false,
+      "use_beta_sigmas": false,
+      "sigma_min": null,
+      "sigma_max": null,
+      "timestep_spacing": "leading",
+      "timestep_type": "discrete",
+      "steps_offset": 1,
+      "rescale_betas_zero_snr": false,
+      "final_sigmas_type": "zero",
+      "_use_default_values": [
+        "use_exponential_sigmas",
+        "rescale_betas_zero_snr",
+        "sigma_min",
+        "use_beta_sigmas",
+        "sigma_max",
+        "timestep_type",
+        "final_sigmas_type"
+      ],
+      "_class_name": "EulerDiscreteScheduler",
+      "_diffusers_version": "0.21.0.dev0",
+      "clip_sample": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "skip_prk_steps": true
+    },
+    "outside_mask_unchanged": true,
+    "output_sha256": "059b0467458887970c726e5c0ffc3b4bbf26f87f004d549e7cb3fd38d0d706de",
+    "review_note": "Conspicuous colored halo reveals the edit region.",
+    "training_eligible": false,
+    "reviewer": "assistant_visual_review"
+  },
+  {
+    "trial": "plain_label1_seed43",
+    "source_sha256": "fa90563e5d12c5325f166fe5e8ed62dd20807b66e8c61546e7aa7a1e8cef5807",
+    "source_id": "mytv_highres",
+    "physical_group": "external_mytv_001",
+    "source_dimensions": [
+      4032,
+      3024
+    ],
+    "source_transform": "pad_to_square_then_resize_1024",
+    "prohibited_evaluation_fold": "all_until_source_audit",
+    "purpose": "development_feasibility_only",
+    "intended_label": 1,
+    "location": "plain",
+    "seed": 43,
+    "model": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "prompt": "Photograph of a real puncture through the printed cardboard wall. A small jagged black opening with thin torn paper fibers and irregular crushed corrugated edges. Dark empty interior barely visible through the slit, torn colored printed paper still attached to the brown cardboard. Match the existing blue and yellow print, worn paper texture and camera lighting.",
+    "negative_prompt": "illustration, cartoon, rendering, plastic, smooth beveled edges, metallic, miniature box, raised geometric frame, glossy, perfectly circular hole, tiny room, box inside a box, square tunnel, rectangular cavity, smooth interior walls, thick foam, clean cutout, folded miniature carton",
+    "mask_xyxy_normalized": [
+      0.22,
+      0.39,
+      0.37,
+      0.54
+    ],
+    "mask_polygon_pixels": [
+      [
+        236,
+        449
+      ],
+      [
+        256,
+        418
+      ],
+      [
+        293,
+        406
+      ],
+      [
+        325,
+        422
+      ],
+      [
+        360,
+        433
+      ],
+      [
+        374,
+        473
+      ],
+      [
+        356,
+        504
+      ],
+      [
+        339,
+        539
+      ],
+      [
+        299,
+        547
+      ],
+      [
+        267,
+        527
+      ],
+      [
+        234,
+        499
+      ]
+    ],
+    "steps": 30,
+    "guidance_scale": 7.5,
+    "strength": 0.99,
+    "padding_mask_crop": 64,
+    "feather_pixels": 4,
+    "generated": true,
+    "acceptance": "rejected",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "diffusers": "0.43.0",
+      "transformers": "5.25.0",
+      "accelerate": "1.16.0",
+      "Pillow": "13.0.0",
+      "numpy": "2.5.4"
+    },
+    "scheduler": "EulerDiscreteScheduler",
+    "scheduler_config": {
+      "num_train_timesteps": 1000,
+      "beta_start": 0.00085,
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "trained_betas": null,
+      "prediction_type": "epsilon",
+      "interpolation_type": "linear",
+      "use_karras_sigmas": false,
+      "use_exponential_sigmas": false,
+      "use_beta_sigmas": false,
+      "sigma_min": null,
+      "sigma_max": null,
+      "timestep_spacing": "leading",
+      "timestep_type": "discrete",
+      "steps_offset": 1,
+      "rescale_betas_zero_snr": false,
+      "final_sigmas_type": "zero",
+      "_use_default_values": [
+        "use_exponential_sigmas",
+        "rescale_betas_zero_snr",
+        "sigma_min",
+        "use_beta_sigmas",
+        "sigma_max",
+        "timestep_type",
+        "final_sigmas_type"
+      ],
+      "_class_name": "EulerDiscreteScheduler",
+      "_diffusers_version": "0.21.0.dev0",
+      "clip_sample": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "skip_prk_steps": true
+    },
+    "outside_mask_unchanged": true,
+    "output_sha256": "50db0c443d4673767662257d4cc029ba0feade46013cb6bcae274bc2230d5374",
+    "review_note": "Printed region has no hole; unlettered region has an ambiguous paper flap with a strong blue halo. Not a reliable through-puncture label.",
+    "training_eligible": false,
+    "reviewer": "assistant_visual_review"
+  }
+]

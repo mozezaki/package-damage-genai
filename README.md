@@ -8,6 +8,8 @@ Can targeted synthetic examples reduce confusion between visible cardboard tears
 
 **Generation update:** A 12-candidate SDXL feasibility run produced four label-valid intact controls, two puncture prototypes and six rejected outputs. None have entered training; texture and geometry need improvement before scaling. See the [generation report](reports/synthetic_feasibility_2026-12-03.md) and `scripts/generate_synthetic_batch.py`.
 
+**Follow-up:** Four higher-resolution trials did not resolve puncture quality. Two further trials successfully added plausible printed symbols while preserving an existing real puncture pixel-for-pixel outside the edit region. These pass provisional visual review only; no classifier retraining has occurred. See [the preserved-damage pilot](reports/preserved_damage_pilot_2026-12-03.md). The next batch will test generated distractors on both real labels.
+
 ## Task
 One RGB photograph of one cardboard package -> probability of a visible unintended tear or puncture (0 no visible target defect, 1 visible target defect). This does not assess hidden faces, structural strength or contents.
 

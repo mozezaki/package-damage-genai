@@ -1,0 +1,29 @@
+{
+  "purpose": "development_feasibility_only",
+  "source": {
+    "id": "79",
+    "sha256": "268a163d6a581fc58d9d1ab007062506fbf0dd8170d9c8c6a2225339f27e9037",
+    "label": "1",
+    "physical_group": "box_079",
+    "path": "data/development/crushed66_jpg.rf.ad85c5587d2637845d37e6039a0ffa32.jpg"
+  },
+  "edit_strategy": "preserve_real_damage_add_print",
+  "protected_damage_xyxy_normalized": [
+    0.43,
+    0.43,
+    0.82,
+    0.84
+  ],
+  "masks": {
+    "graphic_above_damage": [
+      0.38,
+      0.28,
+      0.58,
+      0.42
+    ]
+  },
+  "prompts": {
+    "1": "A photograph of a flat brown corrugated cardboard shipping box with a bold black stencil shipping symbol printed directly on the cardboard. An abstract angular geometric logo made of thick black ink lines. The cardboard paper texture shows through the matte printed ink. Flat continuous cardboard, same natural lighting and perspective as the surrounding box."
+  },
+  "extra_negative": ", additional hole, additional puncture, torn paper, embossed, raised symbol, 3D object, plastic sticker, glossy ink"
+}

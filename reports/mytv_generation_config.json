@@ -1,0 +1,28 @@
+{
+  "purpose": "development_feasibility_only",
+  "source": {
+    "id": "mytv_highres",
+    "path": "data/development/Box_of_MYTV_Free_Decoder_Unit.jpg",
+    "sha256": "fa90563e5d12c5325f166fe5e8ed62dd20807b66e8c61546e7aa7a1e8cef5807",
+    "physical_group": "external_mytv_001"
+  },
+  "masks": {
+    "plain": [
+      0.22,
+      0.39,
+      0.37,
+      0.54
+    ],
+    "near_graphic": [
+      0.63,
+      0.56,
+      0.78,
+      0.71
+    ]
+  },
+  "prompts": {
+    "0": "Photograph of the same intact printed cardboard carton. Preserve the existing blue and yellow ink and paper texture. A flat continuous closed cardboard surface, natural camera lighting.",
+    "1": "Photograph of a real puncture through the printed cardboard wall. A small jagged black opening with thin torn paper fibers and irregular crushed corrugated edges. Dark empty interior barely visible through the slit, torn colored printed paper still attached to the brown cardboard. Match the existing blue and yellow print, worn paper texture and camera lighting."
+  },
+  "extra_negative": ", tiny room, box inside a box, square tunnel, rectangular cavity, smooth interior walls, thick foam, clean cutout, folded miniature carton"
+}
