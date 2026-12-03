@@ -1,0 +1,108 @@
+{
+  "model": "ImageNet ResNet18 frozen features + StandardScaler + balanced logistic regression",
+  "protocol": "3-fold StratifiedGroupKFold, seed 42; development evaluation only",
+  "manifest_sha256": "0f7689f23a29b0960ea70a8c1edab74ca409305c2f289e2b75e9974ba475376d",
+  "images": 82,
+  "groups": 66,
+  "negative": 29,
+  "positive": 53,
+  "device": "cuda",
+  "torch_version": "2.14.1+cu130",
+  "threshold": 0.5,
+  "pooled": {
+    "accuracy": 0.7804878048780488,
+    "balanced_accuracy": 0.7208848405985686,
+    "precision": 0.7777777777777778,
+    "recall": 0.9245283018867925,
+    "f1": 0.8448275862068966,
+    "confusion_matrix": [
+      [
+        15,
+        14
+      ],
+      [
+        4,
+        49
+      ]
+    ]
+  },
+  "majority_baseline": {
+    "accuracy": 0.6463414634146342,
+    "balanced_accuracy": 0.5,
+    "precision": 0.6463414634146342,
+    "recall": 1.0,
+    "f1": 0.7851851851851852,
+    "confusion_matrix": [
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        53
+      ]
+    ]
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_images": 54,
+      "evaluation_images": 28,
+      "accuracy": 0.7142857142857143,
+      "balanced_accuracy": 0.6222222222222222,
+      "precision": 0.7083333333333334,
+      "recall": 0.9444444444444444,
+      "f1": 0.8095238095238095,
+      "confusion_matrix": [
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          17
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "train_images": 55,
+      "evaluation_images": 27,
+      "accuracy": 0.7407407407407407,
+      "balanced_accuracy": 0.6944444444444444,
+      "precision": 0.7894736842105263,
+      "recall": 0.8333333333333334,
+      "f1": 0.8108108108108109,
+      "confusion_matrix": [
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          15
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "train_images": 55,
+      "evaluation_images": 27,
+      "accuracy": 0.8888888888888888,
+      "balanced_accuracy": 0.85,
+      "precision": 0.85,
+      "recall": 1.0,
+      "f1": 0.918918918918919,
+      "confusion_matrix": [
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          17
+        ]
+      ]
+    }
+  ]
+}

@@ -6,5 +6,6 @@ Pillow
 ImageHash
 matplotlib
 scikit-learn
+joblib
 nbformat
 
