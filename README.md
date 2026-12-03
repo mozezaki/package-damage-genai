@@ -6,6 +6,8 @@ Can targeted synthetic examples reduce confusion between visible cardboard tears
 
 **Current next step:** produce and review a small synthetic batch, then compare generic and targeted augmentation at equal budgets. No synthetic images have been accepted for training yet. The original notebook is a broad-damage scaffold; use `scripts/run_pilot_baseline.py` for the current pilot.
 
+**Generation update:** A 12-candidate SDXL feasibility run produced four label-valid intact controls, two puncture prototypes and six rejected outputs. None have entered training; texture and geometry need improvement before scaling. See the [generation report](reports/synthetic_feasibility_2026-12-03.md) and `scripts/generate_synthetic_batch.py`.
+
 ## Task
 One RGB photograph of one cardboard package -> probability of a visible unintended tear or puncture (0 no visible target defect, 1 visible target defect). This does not assess hidden faces, structural strength or contents.
 
