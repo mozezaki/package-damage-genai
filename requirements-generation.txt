@@ -1,0 +1,6 @@
+-r requirements.txt
+diffusers
+transformers
+accelerate
+safetensors
+huggingface-hub

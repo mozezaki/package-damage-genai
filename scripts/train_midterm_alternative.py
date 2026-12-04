@@ -1,5 +1,5 @@
 """Fixed-protocol last-block ResNet18 fine-tuning on the original development folds."""
-import csv,json,os,hashlib,random,importlib.metadata
+import argparse,csv,json,os,hashlib,random,importlib.metadata
 from pathlib import Path
 import numpy as np
 import torch
@@ -9,9 +9,12 @@ from run_pilot_baseline import metrics
 from sklearn.metrics import average_precision_score
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--predictions',type=Path,default=Path('outputs/pilot_baseline/run_01/predictions.csv'))
+    args=parser.parse_args()
     os.environ['TORCH_HOME']=str(Path('outputs/torch_cache').resolve())
     torch.set_num_threads(4)
-    rows=list(csv.DictReader(Path('outputs/pilot_baseline/run_01/predictions.csv').open()))
+    rows=list(csv.DictReader(args.predictions.open(encoding='utf-8-sig')))
     device='cuda' if torch.cuda.is_available() else 'cpu'
     x=[]
     for r in rows:

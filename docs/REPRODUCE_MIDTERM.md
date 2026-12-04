@@ -25,25 +25,25 @@ The third loads a locally saved fine-tuned checkpoint on CPU without downloading
 weights. Checkpoints are deliberately not committed. Hardware/library differences
 can affect exact numeric reproducibility; compare configurations and predictions.
 
-For slide generation, install `python-pptx` in the environment or the local
-`outputs/presentation_deps` folder. `scripts/build_midterm.py` uses measured JSONs
+For slide generation, run `python -m pip install -r requirements-presentation.txt`. `scripts/build_midterm.py` uses measured JSONs
 and local sample/generation images; those images must be restored from the source
 dataset and generation recipes first. The committed PPT/PDF and speaker notes
 can be viewed without regenerating them. The portable PDF renderer is not a
 PowerPoint-native export. Python-pptx 1.0.2 was used to build the deck.
 
-For the source audit, copy the portable manifest to
-`outputs/pilot_baseline/reviewed_manifest.csv`, then run:
+For the source audit, after running the baseline, run:
 
 ```powershell
 python scripts/midterm_audit.py --dataset data/raw/boxcondition_v1
 ```
 
-Generation scripts require optional `diffusers`, `transformers`, `accelerate`
-and `safetensors`, plus a cached SDXL inpainting snapshot. Exact generation
+For generation, run `python -m pip install -r requirements-generation.txt`.
+The generator also requires a locally cached SDXL inpainting snapshot. Exact generation
 versions/revision and portable source recipes are in the generation reports.
 Generator quality is reviewed manually; a successful process exit does not
 approve a synthetic image. All synthesis derivatives inherit their source group.
 
 No untouched final test set, final synthetic comparison, external review-bot
 submission or personal rehearsal is implied by these reproducibility instructions.
+
+The fine-tuning runner accepts `--predictions PATH` for a different baseline output. The audit accepts `--manifest PATH` and `--predictions PATH`; defaults use the published reviewed manifest and the baseline output above. Run commands from the repository root so relative image paths resolve.

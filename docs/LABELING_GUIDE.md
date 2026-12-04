@@ -1,41 +1,22 @@
-# Pilot labeling: damage versus lookalikes
+# Labeling policy: visible punctures and through-tears
 
-Target: visible unintended punctures and tears in cardboard. We do not predict
-contents damage, shipping suitability or structural strength. A negative label
-does not guarantee that hidden faces or areas under tape are intact.
+Input: one RGB photograph of one cardboard box. Labels describe only visible evidence; they do not certify hidden surfaces, contents or shipping safety.
 
-## Review columns
-- decision: review (default), keep, exclude, uncertain, or crop_needed.
-- label: 0 = no visible target defect; 1 = visible unintended puncture/tear.
-  Leave uncertain labels blank. Labels are visual assessments, not physical tests.
-- features: semicolon-separated graphics;tape;sticker;strap;designed_opening;marks.
-- physical_group: shared identifier for the same box and all its derivatives.
-- design_group: shared identifier for the same artwork/template.
-- source_url and license: record actual source and permission, never guess.
-- notes: visible evidence and remaining uncertainty.
+| Label / decision | Rule |
+|---|---|
+| 1 / keep | Clear unintended through-hole or through-tear in cardboard |
+| 0 / keep | Visible surface sufficiently clear, with no target defect |
+| uncertain / hold | Obscured damage, ambiguous cuts, open flaps or insufficient evidence |
+| exclude / hold | Flat packaging layouts or unresolved multi-box scenes |
 
-Printing, tape and straps alone are not damage. Manufactured handles are negative
-features only when intended design is supported; smooth edges alone do not prove
-intent. Additional tearing beyond a handle is positive. Torn paper labels alone
-do not establish a cardboard tear. Set opened packages, severe crushing without
-a visible tear, obscured areas and ambiguous cuts aside for this first pilot.
-For the reviewed December pilot, a crushed box can be retained as negative when
-the visible surface is sufficiently clear and no through-hole/tear is present;
-deeply obscured or ambiguous crushed regions remain held. This refines the
-earlier blanket exclusion of severe crushing above.
-Exclude flat packaging layouts. Crop multi-box scenes only where one box is
-sufficiently visible; keep every crop from the same source scene in one split.
+Printing, tape, dirt, stickers, straps, creases and crushing alone are not positive. A crushed box may be negative when the relevant surface is clear. Deeply obscured crushed regions remain held. Torn labels do not establish a cardboard tear. Intended handles are negative only when their design is supported; smooth edges alone do not establish intent. Extra tearing around a handle is positive.
 
-## Tool
-Run `python scripts/prepare_candidate_review.py --input PATH --output outputs/candidate_review`.
-Open gallery.html and edit review.csv. The gallery is read-only. The tool preserves
-originals and refuses to overwrite an existing review CSV. Metadata and previews
-remain local and are excluded from Git. Changes in the CSV do not update the gallery.
+## Manifest and grouping
 
-Treat this collection as development data. Do not select final test images based
-on baseline errors. Include both labels across feature categories. More photos
-of the same artwork do not establish generalization to unseen designs.
+The authoritative midterm labels are in [reviewed_manifest.csv](../reports/midterm/reviewed_manifest.csv). It records image ID, relative path, SHA256, label, decision, physical group, fold and review notes. Training uses only `decision=keep`.
 
-Do not feed this CSV directly into the original notebook: its training workflow
-was written for broader damage labels. Relabel the original data, resolve grouping
-and adapt the manifest before training under the revised task.
+Keep repeated views, source-scene crops and generated derivatives in the same physical group. Keep artwork-family annotations separately when testing unseen designs. Do not select a final test set based on classifier errors.
+
+For future collection, `scripts/prepare_pilot_baseline.py` inventories folders named `punctured`, `not_punctured` and `uncertain` and creates review sheets. An inventory is not approval: resolve labels and groups before training. The current midterm collection is already reviewed; no additional sorting is required to reproduce its results.
+
+The original dataset's damaged/undamaged labels cover a broader task and must not replace these reviewed labels.

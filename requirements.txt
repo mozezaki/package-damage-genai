@@ -1,11 +1,8 @@
 # Install GPU-compatible torch and torchvision separately using the official selector.
-jupyterlab
-pandas
 numpy
 Pillow
 ImageHash
 matplotlib
 scikit-learn
 joblib
-nbformat
 

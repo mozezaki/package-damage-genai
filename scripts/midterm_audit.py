@@ -14,10 +14,14 @@ def write_csv(path,rows):
         w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--dataset',type=Path,required=True);args=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--dataset',type=Path,required=True)
+    ap.add_argument('--manifest',type=Path,default=Path('reports/midterm/reviewed_manifest.csv'))
+    ap.add_argument('--predictions',type=Path,default=Path('outputs/pilot_baseline/run_01/predictions.csv'))
+    args=ap.parse_args()
     out=Path('reports/midterm');out.mkdir(parents=True,exist_ok=True)
-    rows=list(csv.DictReader(Path('outputs/pilot_baseline/reviewed_manifest.csv').open()))
-    pred=list(csv.DictReader(Path('outputs/pilot_baseline/run_01/predictions.csv').open()))
+    rows=list(csv.DictReader(args.manifest.open(encoding='utf-8-sig')))
+    pred=list(csv.DictReader(args.predictions.open(encoding='utf-8-sig')))
     folds={r['sha256']:r['fold'] for r in pred}
     source=defaultdict(list);raw_counts=Counter()
     for p in sorted(args.dataset.rglob('*')):
