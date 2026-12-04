@@ -151,7 +151,7 @@ accepted graphic variants are not two independent boxes.
 
 - [x] Refined definition and proposal changes — this report, slides 2–3.
 - [x] Three scientific papers in a comparison table — above, slides 4–5.
-- [x] Dataset obtained with sizes, labels and splits — audit JSON and portable manifest.
+- [ ] Main task-specific dataset prepared - source export obtained and pilot reviewed; expanded labeling/grouping/splits remain in progress. See MAIN_DATASET_PLAN.md.
 - [x] EDA performed and interpreted — audit figures and interpretation above.
 - [x] Credible baseline implemented/evaluated — runnable baseline and predictions.
 - [x] Measurable initial results in tables and charts — metrics and comparison figures.
@@ -160,6 +160,7 @@ accepted graphic variants are not two independent boxes.
 - [x] Concrete data/input-output/error examples — PPT and saved example figures.
 - [x] Completion plan with owner, dates, scope, risk and fallback — above.
 
-Artifact coverage is complete. Oral defense still requires Daniel to understand
+Artifact coverage is not yet complete: the main dataset is in preparation and
+the reported EDA/results describe the pilot. Oral defense still requires Daniel to understand
 and verify the material. Use `docs/MIDTERM_DEFENSE.md`; do not claim rehearsal
 or independent understanding has been completed by the assistant.

@@ -1,0 +1,19 @@
+{
+  "source_files": 3972,
+  "decoded": 3972,
+  "unique_sha256": 3970,
+  "decode_errors": [],
+  "prior_reviewed": 139,
+  "prior_retained": 82,
+  "heuristic_candidate_groups": 855,
+  "groups_touching_pilot": 78,
+  "available_new_candidate_groups": 777,
+  "batch_size": 120,
+  "original_class_sampling": {
+    "damagedpackages": 60,
+    "undamagedpackages": 60
+  },
+  "seed": 20261205,
+  "label_status": "New batch is unlabeled; no final split assigned.",
+  "limitation": "Filename and pHash links are provisional; collisions and missed related views require review. Existing pilot remains development-only."
+}

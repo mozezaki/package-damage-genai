@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Package dataset review</title>
+<style>body{font:17px system-ui;max-width:1050px;margin:25px auto;padding:0 16px;background:#eef2f6;color:#172334}main{display:flex;gap:24px;flex-wrap:wrap}img{width:min(580px,95vw);height:580px;object-fit:contain;background:white}aside{max-width:390px}button{padding:12px;margin:5px 3px;font:inherit;cursor:pointer;border:1px solid #64748b;border-radius:7px}button.active{background:#17498c;color:white}label{display:block;margin:12px 0}textarea{width:95%;height:65px}#status{font-weight:bold}small{display:block;margin:12px 0}a{color:#17498c}</style>
+<h1>Label new package images</h1><p>No hole = <b>not punctured</b>, even if crushed, dirty or printed. A visible unintended through-hole/tear = <b>punctured</b>. If unclear, opened, or multiple boxes: <b>uncertain</b>.</p>
+<p id="status"></p><main><div><a id="full" target="_blank"><img id="photo" alt="Package to review"></a><p id="identity"></p></div><aside>
+<div id="choices"><button data-label="1">1: Punctured</button><button data-label="0">2: Not punctured</button><button data-label="uncertain">3: Uncertain</button></div>
+<p>Tick what is visibly present (on either class):</p>
+<label><input type="checkbox" id="graphics"> Printed graphics / logos / text</label><label><input type="checkbox" id="tape"> Tape / labels / straps</label><label><input type="checkbox" id="marks"> Dirt / stains / dark marks</label>
+<label>Optional note: ambiguity or another view of a box you recognize<textarea id="notes"></textarea></label>
+<button id="previous">Previous</button><button id="next">Save &amp; next →</button><p><button id="download">Download labels CSV</button></p>
+<label>Resume from an exported CSV<input type="file" id="restore" accept=".csv"></label>
+<small>Keys 1/2/3 choose a label; Enter saves and moves forward. Click the image to enlarge. Source dataset labels are hidden.</small>
+<small id="storage">Progress is saved in this browser when available. Download your CSV before closing; it is your reliable backup. Do not rename image IDs.</small>
+</aside></main>
+<script>
+const items=__ITEMS__, key='package-review-__BATCH_KEY__';let answers={},index=0;
+try{answers=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){document.getElementById('storage').textContent='Browser storage unavailable. Download your CSV before closing.'}
+const el=id=>document.getElementById(id);let chosen='';
+function persist(){try{localStorage.setItem(key,JSON.stringify(answers))}catch(e){el('storage').textContent='Browser storage unavailable. Download CSV to keep your labels.'}}
+function save(){if(!chosen)return;const item=items[index];answers[item.id]={id:item.id,sha256:item.sha256,label:chosen,graphics:el('graphics').checked?'1':'0',tape:el('tape').checked?'1':'0',marks:el('marks').checked?'1':'0',notes:el('notes').value};persist()}
+function render(){const item=items[index],a=answers[item.id]||{};chosen=a.label||'';el('photo').src='images/'+item.id+'.jpg';el('full').href=el('photo').src;el('identity').textContent=item.id;for(const name of ['graphics','tape','marks'])el(name).checked=a[name]==='1';el('notes').value=a.notes||'';document.querySelectorAll('[data-label]').forEach(b=>b.classList.toggle('active',b.dataset.label===chosen));el('status').textContent=`Image ${index+1} / ${items.length} — ${items.filter(i=>answers[i.id]).length} labeled`;el('previous').disabled=index===0}
+function select(label){chosen=label;document.querySelectorAll('[data-label]').forEach(b=>b.classList.toggle('active',b.dataset.label===chosen));save()}
+document.querySelectorAll('[data-label]').forEach(b=>b.onclick=()=>select(b.dataset.label));
+el('previous').onclick=()=>{save();index=Math.max(0,index-1);render()};
+el('next').onclick=()=>{if(!chosen){alert('Choose a label, or Uncertain.');return}save();if(index<items.length-1){index++;render()}else{render();alert('End of batch. Download labels CSV.')}};
+for(const name of ['graphics','tape','marks','notes'])el(name).addEventListener('change',save);
+const columns=['id','sha256','label','graphics','tape','marks','notes'];
+function quote(v){return '"'+String(v??'').replaceAll('"','""')+'"'}
+el('download').onclick=()=>{save();const csv=[columns.join(','),...items.filter(i=>answers[i.id]).map(i=>columns.map(c=>quote(answers[i.id][c])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='main_dataset_labels___BATCH_KEY__.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+function parseCSV(s){let rows=[],row=[],value='',quoted=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(quoted&&s[i+1]==='"'){value+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(value);value=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&s[i+1]==='\n')i++;row.push(value);if(row.some(Boolean))rows.push(row);row=[];value=''}else value+=c}if(value||row.length){row.push(value);rows.push(row)}return rows}
+el('restore').onchange=async e=>{try{const rows=parseCSV(await e.target.files[0].text()),header=rows.shift();if(columns.some(c=>!header.includes(c)))throw Error('Missing CSV columns');const incoming={};for(const row of rows){const a=Object.fromEntries(header.map((c,i)=>[c,row[i]||'']));const item=items.find(i=>i.id===a.id);if(!item||item.sha256!==a.sha256||!['0','1','uncertain'].includes(a.label))throw Error('CSV does not match this batch');incoming[a.id]=a}answers={...answers,...incoming};persist();render()}catch(err){alert('Could not restore: '+err.message)}};
+document.addEventListener('keydown',e=>{if(['TEXTAREA','INPUT'].includes(e.target.tagName))return;if(['1','2','3'].includes(e.key))select({'1':'1','2':'0','3':'uncertain'}[e.key]);if(e.key==='Enter')el('next').click()});
+render();
+</script></html>

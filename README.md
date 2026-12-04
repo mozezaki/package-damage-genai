@@ -4,6 +4,11 @@ Can targeted synthetic surface edits improve detection of visible cardboard punc
 
 ## Midterm deliverables
 
+**Dataset status (5 December):** the current results use an 82-image pilot.
+The main task-specific dataset is still being prepared; see the
+[main dataset construction plan](docs/MAIN_DATASET_PLAN.md). The deck documents
+pilot progress and will be updated after the expanded data review and rerun.
+
 Start with the [PDF presentation](slides/Package_GenAI_Midterm_preview.pdf) or download the [PowerPoint](slides/Package_GenAI_Midterm.pptx). There are 13 main slides and three backups.
 
 - [Midterm report and ten-item evidence checklist](docs/MIDTERM_REVIEW.md): research question, three-paper comparison, EDA, results, errors and completion plan.
@@ -53,4 +58,4 @@ The demo requires the locally trained checkpoint and runs on CPU. First-time tra
 
 The target is a visible unintended hole/through-tear. Printing, dirt and tape alone are negative; crushing alone is not the target defect. This does not assess contents or shipping safety.
 
-Midterm artifacts cover the [professor's ten evidence requirements](https://www.apartsin.com/teaching/guides/midterm-presentation.html). Oral rehearsal remains to be completed. The PDF is a raster preview; open the PowerPoint before presenting. Publisher metadata declares CC BY 4.0, but upstream ownership of individual stock photographs is not independently verified; raw images are not redistributed here.
+Midterm artifacts document progress against the [professor's requirements](https://www.apartsin.com/teaching/guides/midterm-presentation.html). Main dataset preparation and oral rehearsal remain incomplete. The PDF is a raster preview; open the PowerPoint before presenting. Publisher metadata declares CC BY 4.0, but upstream ownership of individual stock photographs is not independently verified; raw images are not redistributed here.
