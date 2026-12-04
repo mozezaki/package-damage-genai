@@ -1,5 +1,10 @@
 # Three-week midterm plan
 
+**Update, 4 December 2026:** The professor's actual midterm guide is now mapped
+to all ten evidence items in [MIDTERM_REVIEW.md](MIDTERM_REVIEW.md). Slides,
+interpreted EDA, a three-paper comparison, two trained approaches and a dated
+completion plan are prepared. This earlier schedule remains historical planning.
+
 Working deadline: approximately 21 December 2026, based on "in three weeks" on 30 November. Confirm the exact class date. The schedule is a work plan, not an automated reminder.
 
 ## Week 1 — data and baseline (days 1–7)
@@ -31,10 +36,10 @@ Deliverable: progress presentation with actual evidence and explicit unfinished 
 Prioritize valid data, two trained baselines and an audited generation pilot. Defer synthetic-only ablations, elaborate interfaces and additional architectures. Do not trade data integrity for more experiments.
 
 ## Ready for review when
-- [ ] Data provenance and labeling policy are explainable.
-- [ ] Split does not leak physical packages or derivatives.
-- [ ] At least one actual trained-model result exists.
-- [ ] Generated examples and rejections are traceable.
-- [ ] Claims distinguish measurements, hypotheses and limitations.
+- [x] Data provenance and labeling policy are documented, including unresolved upstream ownership.
+- [x] Known groups and detected duplicate candidates do not cross development folds; unknown identities remain a limitation.
+- [x] At least one actual trained-model result exists (two now measured).
+- [x] Generated examples and rejections are traceable.
+- [x] Claims distinguish measurements, hypotheses and limitations.
 - [ ] Daniel can explain the pipeline without reading generated text.
 

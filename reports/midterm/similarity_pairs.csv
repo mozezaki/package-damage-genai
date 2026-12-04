@@ -1,0 +1,5 @@
+a,b,phash_distance,cross_fold,same_group
+4,0,4,False,True
+32,15,8,False,True
+78,55,8,False,True
+95,44,0,False,True

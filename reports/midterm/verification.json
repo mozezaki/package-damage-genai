@@ -1,0 +1,10 @@
+{
+  "python_scripts_parse": true,
+  "matching_evaluation_images": 82,
+  "known_groups_disjoint": true,
+  "slide_count": 16,
+  "portable_source_matches": 139,
+  "native_powerpoint_render": false,
+  "pdf_preview_render": true,
+  "oral_rehearsal_verified": false
+}

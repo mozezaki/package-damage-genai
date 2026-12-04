@@ -2,6 +2,26 @@
 
 Can targeted synthetic examples reduce confusion between visible cardboard tears/punctures and harmless tape, graphics, stickers, straps and manufactured openings?
 
+## Midterm package — 4 December 2026
+
+- [Presentation](slides/Package_GenAI_Midterm.pptx) and [PDF preview](slides/Package_GenAI_Midterm_preview.pdf): 13 main slides plus three backups.
+- [Full evidence / official ten-item checklist](docs/MIDTERM_REVIEW.md), [speaker notes](slides/midterm_speaker_notes.md), and [explanation / rehearsal guide](docs/MIDTERM_DEFENSE.md).
+- [Portable data manifest](reports/midterm/reviewed_manifest.csv), [data audit](reports/midterm/data_audit.json), and [comparison metrics](reports/midterm/comparison.json).
+- Frozen-feature baseline: **78.0% accuracy / 72.1% balanced accuracy**, 14 false alarms / 4 misses.
+- Last-block fine-tuning: **79.3% / 75.4%**, 11 false alarms / 6 misses. One extra correct image is not convincing superiority; the error tradeoff matters.
+- Same 82 images, 66 groups and three development folds. No untouched final test and no synthetic images used in these classifiers.
+
+Run the latest alternative with `python scripts/train_midterm_alternative.py`;
+it uses the original local prediction manifest to preserve folds. A portable
+manifest with original export-relative paths is supplied for reconstruction.
+`python scripts/demo_pilot.py --id 79` runs a saved held-out checkpoint on CPU.
+See the defense guide for its local data/checkpoint prerequisites.
+The PPT includes illustrative development examples with dataset attribution;
+the PDF is a portable raster preview, not a PowerPoint-native export. Review
+the actual PPT in PowerPoint before presenting. Oral rehearsal is not yet verified.
+
+### Earlier milestones
+
 **Status (3 December 2026):** First pilot completed on GPU: frozen ImageNet ResNet18 features plus a trained logistic-regression classifier, evaluated with three grouped folds on 82 reviewed images (66 box/scene groups). Accuracy: 78.0%; balanced accuracy: 72.1%; puncture/tear recall: 92.5%. There were 14 false positives out of 29 negatives. These are preliminary development results, not final test performance. See the [pilot report](reports/pilot_baseline_2026-12-03.md) and [machine-readable metrics](reports/pilot_baseline_metrics.json).
 
 **Current next step:** produce and review a small synthetic batch, then compare generic and targeted augmentation at equal budgets. No synthetic images have been accepted for training yet. The original notebook is a broad-damage scaffold; use `scripts/run_pilot_baseline.py` for the current pilot.

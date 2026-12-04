@@ -1,0 +1,49 @@
+{
+  "total_images": 139,
+  "raw_dataset_images": 3972,
+  "raw_counts": {
+    "test/damagedpackages": 51,
+    "test/undamagedpackages": 51,
+    "train/damagedpackages": 2129,
+    "train/undamagedpackages": 1439,
+    "valid/damagedpackages": 149,
+    "valid/undamagedpackages": 153
+  },
+  "exact_unique": 139,
+  "read_errors": [],
+  "missing_required_fields": 0,
+  "missing_label_count": 33,
+  "matched_to_original": 139,
+  "retained_source_matches": 82,
+  "raw_unique_hashes": 3970,
+  "dimensions": {
+    "640x640": 139
+  },
+  "included": 82,
+  "held": 57,
+  "included_classes": {
+    "0": 29,
+    "1": 53
+  },
+  "included_groups": 66,
+  "folds": {
+    "0": {
+      "images": 28,
+      "negative": 10,
+      "positive": 18
+    },
+    "1": {
+      "images": 27,
+      "negative": 9,
+      "positive": 18
+    },
+    "2": {
+      "images": 27,
+      "negative": 10,
+      "positive": 17
+    }
+  },
+  "perceptual_candidates": 4,
+  "cross_fold_perceptual_candidates": 0,
+  "limitation": "SHA and rotation/mirror pHash plus earlier manual grouping are not proof of all physical identities. No final untouched test set."
+}

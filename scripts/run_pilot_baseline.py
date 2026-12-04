@@ -90,8 +90,8 @@ def main():
         fold_results.append(dict(fold=fold, train_images=len(train), evaluation_images=len(val), **result))
         print(json.dumps(fold_results[-1]), flush=True)
     prediction = (probabilities >= 0.5).astype(int)
-    records = [dict(**r, fold=int(folds[i]), probability_punctured=float(probabilities[i]),
-                    prediction=int(prediction[i]), correct=bool(prediction[i] == y[i])) for i, r in enumerate(rows)]
+    records = [{**r, 'fold':int(folds[i]), 'probability_punctured':float(probabilities[i]),
+                'prediction':int(prediction[i]), 'correct':bool(prediction[i] == y[i])} for i, r in enumerate(rows)]
     with (args.output / 'predictions.csv').open('w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=records[0].keys()); writer.writeheader(); writer.writerows(records)
     summary = dict(model='ImageNet ResNet18 frozen features + StandardScaler + balanced logistic regression',

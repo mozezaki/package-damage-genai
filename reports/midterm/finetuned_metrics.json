@@ -1,0 +1,95 @@
+{
+  "model": "ResNet18: last block and head fine-tuned",
+  "epochs": 8,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "batch_size": 16,
+  "seed_base": 42,
+  "train_augmentation": "horizontal flip p=.5 and brightness multiplier [0.9,1.1]",
+  "batchnorm": "frozen running statistics",
+  "checkpoint": "final epoch fixed before evaluation; no validation selection",
+  "device": "cuda",
+  "protocol": "Same 82 images and original 3 group folds; exploratory development comparison, not final test",
+  "pooled": {
+    "accuracy": 0.7926829268292683,
+    "balanced_accuracy": 0.7537410540013012,
+    "precision": 0.8103448275862069,
+    "recall": 0.8867924528301887,
+    "f1": 0.8468468468468469,
+    "confusion_matrix": [
+      [
+        18,
+        11
+      ],
+      [
+        6,
+        47
+      ]
+    ]
+  },
+  "average_precision": 0.878202007482058,
+  "folds": [
+    {
+      "fold": 0,
+      "accuracy": 0.75,
+      "balanced_accuracy": 0.6944444444444444,
+      "precision": 0.7619047619047619,
+      "recall": 0.8888888888888888,
+      "f1": 0.8205128205128205,
+      "confusion_matrix": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          16
+        ]
+      ]
+    },
+    {
+      "fold": 1,
+      "accuracy": 0.7037037037037037,
+      "balanced_accuracy": 0.6388888888888888,
+      "precision": 0.75,
+      "recall": 0.8333333333333334,
+      "f1": 0.7894736842105263,
+      "confusion_matrix": [
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          15
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "accuracy": 0.9259259259259259,
+      "balanced_accuracy": 0.9205882352941177,
+      "precision": 0.9411764705882353,
+      "recall": 0.9411764705882353,
+      "f1": 0.9411764705882353,
+      "confusion_matrix": [
+        [
+          9,
+          1
+        ],
+        [
+          1,
+          16
+        ]
+      ]
+    }
+  ],
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "Pillow": "13.0.0"
+  }
+}

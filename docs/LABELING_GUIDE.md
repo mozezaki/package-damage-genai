@@ -19,6 +19,10 @@ features only when intended design is supported; smooth edges alone do not prove
 intent. Additional tearing beyond a handle is positive. Torn paper labels alone
 do not establish a cardboard tear. Set opened packages, severe crushing without
 a visible tear, obscured areas and ambiguous cuts aside for this first pilot.
+For the reviewed December pilot, a crushed box can be retained as negative when
+the visible surface is sufficiently clear and no through-hole/tear is present;
+deeply obscured or ambiguous crushed regions remain held. This refines the
+earlier blanket exclusion of severe crushing above.
 Exclude flat packaging layouts. Crop multi-box scenes only where one box is
 sufficiently visible; keep every crop from the same source scene in one split.
 
