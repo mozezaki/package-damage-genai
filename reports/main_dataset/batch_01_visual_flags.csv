@@ -1,0 +1,34 @@
+id,reason,decision
+source_3884,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3922,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_2731,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3837,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_1436,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3949,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3561,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3906,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3528,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3927,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3872,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_0059,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_1424,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3818,Multiple boxes: target selection or crop required before inclusion.,hold_for_adjudication_preserve_human_label
+source_3014,Illustration/render-like depiction: hold from real-photograph dataset pending provenance.,hold_for_adjudication_preserve_human_label
+source_0097,Illustration/render-like depiction: hold from real-photograph dataset pending provenance.,hold_for_adjudication_preserve_human_label
+source_3869,Illustration/render-like depiction: hold from real-photograph dataset pending provenance.,hold_for_adjudication_preserve_human_label
+source_3901,Illustration/render-like depiction: hold from real-photograph dataset pending provenance.,hold_for_adjudication_preserve_human_label
+source_0094,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.,hold_for_adjudication_preserve_human_label
+source_3880,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.,hold_for_adjudication_preserve_human_label
+source_0053,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.,hold_for_adjudication_preserve_human_label
+source_3957,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.,hold_for_adjudication_preserve_human_label
+source_0077,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.,hold_for_adjudication_preserve_human_label
+source_3670,Opened/disassembled package: assess unintended through-tear separately from open flaps.,hold_for_adjudication_preserve_human_label
+source_3694,Opened/disassembled package: assess unintended through-tear separately from open flaps.,hold_for_adjudication_preserve_human_label
+source_0751,Opened/disassembled package: assess unintended through-tear separately from open flaps.,hold_for_adjudication_preserve_human_label
+source_1091,Opened/disassembled package: assess unintended through-tear separately from open flaps.,hold_for_adjudication_preserve_human_label
+source_0116,Opened/disassembled package: assess unintended through-tear separately from open flaps.,hold_for_adjudication_preserve_human_label
+source_0687,Opened/disassembled package: assess unintended through-tear separately from open flaps.,hold_for_adjudication_preserve_human_label
+source_3809,Through-tear visibility or label ambiguity requires full-resolution adjudication.,hold_for_adjudication_preserve_human_label
+source_3801,Through-tear visibility or label ambiguity requires full-resolution adjudication.,hold_for_adjudication_preserve_human_label
+source_0851,Through-tear visibility or label ambiguity requires full-resolution adjudication.,hold_for_adjudication_preserve_human_label
+source_3699,Through-tear visibility or label ambiguity requires full-resolution adjudication.,hold_for_adjudication_preserve_human_label

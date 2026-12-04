@@ -1,0 +1,127 @@
+{
+  "labeled_images": 178,
+  "labels": {
+    "0": 92,
+    "1": 86
+  },
+  "candidate_groups": 140,
+  "mixed_label_candidate_groups": [
+    {
+      "group": "candidate_0110",
+      "ids": [
+        "pilot_0",
+        "pilot_4",
+        "pilot_58"
+      ],
+      "labels": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "group": "candidate_0140",
+      "ids": [
+        "pilot_2",
+        "pilot_3",
+        "pilot_5",
+        "pilot_9",
+        "pilot_10",
+        "pilot_11",
+        "pilot_12",
+        "pilot_14",
+        "pilot_15",
+        "pilot_16",
+        "pilot_27",
+        "pilot_28",
+        "pilot_29",
+        "pilot_32",
+        "pilot_37",
+        "pilot_38",
+        "pilot_46",
+        "pilot_52",
+        "pilot_53",
+        "pilot_55",
+        "pilot_77",
+        "pilot_78",
+        "pilot_79",
+        "pilot_80",
+        "pilot_81",
+        "pilot_84",
+        "pilot_87",
+        "pilot_90",
+        "pilot_93",
+        "pilot_99",
+        "pilot_102",
+        "pilot_103",
+        "pilot_104",
+        "pilot_105"
+      ],
+      "labels": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "group": "candidate_0212",
+      "ids": [
+        "pilot_33",
+        "pilot_91"
+      ],
+      "labels": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "held_uncertain": 24,
+  "new_batch_size": 160,
+  "new_batch_original_class_counts": {
+    "undamagedpackages": 80,
+    "damagedpackages": 80
+  },
+  "new_batch_key": "4043068123ec07ae",
+  "remaining_available_groups": 497,
+  "no_prior_candidate_group_overlap": true,
+  "seed": 20261206,
+  "status": "All 96 decisive new labels screened on contact sheets. Flags preserved separately; user labels unchanged. Three mixed-label candidate clusters require grouping audit. No final physical-group count, split, or retraining claimed.",
+  "visual_screened_new_images": 96,
+  "new_images_flagged_for_adjudication": 33,
+  "new_images_without_screen_flags": 63,
+  "manual_related_pair": [
+    "source_0041",
+    "source_1215"
+  ]
+}

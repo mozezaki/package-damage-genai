@@ -1,0 +1,23 @@
+{
+  "batch": "review_batch_01",
+  "reviewed": 120,
+  "labels": {
+    "1": 33,
+    "0": 63,
+    "uncertain": 24
+  },
+  "all_ids_and_source_hashes_verified": true,
+  "duplicate_ids": 0,
+  "overlap_with_existing_pilot": 0,
+  "features_among_decisively_labeled": {
+    "graphics": 41,
+    "tape": 60,
+    "marks": 9
+  },
+  "existing_pilot": 82,
+  "combined_provisional_labeled": 178,
+  "combined_provisional_positive": 86,
+  "combined_provisional_negative": 92,
+  "status": "Human review imported; new non-uncertain labels pending grouping/quality audit. No train/test split assigned; models not retrained.",
+  "review_csv_sha256": "45951798b9d4eadf5c144c5a3d1d198e05db31b578cd763f757e4a8a65aed8b6"
+}
