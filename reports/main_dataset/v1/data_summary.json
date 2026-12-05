@@ -1,0 +1,69 @@
+{
+  "version": "main_v1",
+  "reviewed_decisive_images": 302,
+  "accepted_images": 219,
+  "excluded_images": 83,
+  "labels": {
+    "0": 112,
+    "1": 107
+  },
+  "conservative_groups": 163,
+  "largest_group_images": 46,
+  "dimensions": {
+    "640x640": 219
+  },
+  "splits": {
+    "train": {
+      "images": 133,
+      "groups": 82,
+      "labels": {
+        "0": 56,
+        "1": 77
+      }
+    },
+    "validation": {
+      "images": 43,
+      "groups": 43,
+      "labels": {
+        "1": 15,
+        "0": 28
+      }
+    },
+    "test": {
+      "images": 43,
+      "groups": 38,
+      "labels": {
+        "1": 15,
+        "0": 28
+      }
+    }
+  },
+  "seed": 20261205,
+  "splitting": "All pilot-linked components train-only. Fresh groups assigned test/validation/train by fixed 3-fold StratifiedGroupKFold. No model results used.",
+  "features": {
+    "graphics": {
+      "unknown": 75,
+      "1": 57,
+      "0": 87
+    },
+    "tape": {
+      "unknown": 75,
+      "1": 102,
+      "0": 42
+    },
+    "marks": {
+      "unknown": 75,
+      "0": 136,
+      "1": 8
+    }
+  },
+  "test_evaluated": false,
+  "manifest_sha256": "5e75db6e3921ac0af87d215171e7083d4339fa111fa760a7bbb468f27c20bb30",
+  "limitations": [
+    "Visual photographic screening is not independent source authentication.",
+    "Candidate groups are conservative leakage-control components, not verified independent physical boxes.",
+    "Transitive candidate over-grouping retained rather than risk splitting suspected relatives.",
+    "No unseen-design generalization claim; pilot feature tags are missing, not false.",
+    "Visual review is assistant screening against user labels, not expert inter-rater validation."
+  ]
+}

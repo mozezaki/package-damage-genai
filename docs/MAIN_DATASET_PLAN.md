@@ -3,7 +3,7 @@
 ## Status and scope
 
 The source export is obtained; the 82-image development pilot is complete.
-The main puncture-specific dataset is **in preparation**, not complete. The
+The main puncture-specific dataset v1 is now prepared with 219 accepted images; see [the current report](MAIN_DATASET_STATUS.md). The
 existing slides describe pilot results and must be updated after the main data
 review and model rerun. Synthetic training data are a separate pending stage.
 
@@ -65,9 +65,9 @@ remain local; public preparation summaries contain aggregate counts only.
 
 ## Completion gate
 
-- [ ] New labels collected and ambiguous cases held.
-- [ ] Candidate groups reviewed; leakage risks documented.
-- [ ] Main manifest and class/group counts fixed.
-- [ ] Independent real test allocation fixed, or its absence explicitly disclosed.
-- [ ] Main-data EDA and baseline run completed.
+- [x] New labels collected and ambiguous cases held.
+- [x] Candidate groups reviewed; leakage risks documented.
+- [x] Main manifest and class/group counts fixed.
+- [x] Independent real test allocation fixed, or its absence explicitly disclosed.
+- [x] Main-data EDA and baseline run completed.
 - [ ] Presentation, report and readiness checklist updated to those actual results.

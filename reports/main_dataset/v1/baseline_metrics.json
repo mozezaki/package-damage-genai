@@ -1,0 +1,97 @@
+{
+  "model": "Frozen ImageNet ResNet18 + training-only StandardScaler + balanced logistic regression",
+  "protocol": "One frozen train/validation split; reserved test not loaded or evaluated.",
+  "train_images": 133,
+  "validation_images": 43,
+  "test_images_reserved": 43,
+  "threshold": 0.5,
+  "seed": 42,
+  "device": "cuda",
+  "validation": {
+    "accuracy": 0.9534883720930233,
+    "balanced_accuracy": 0.9488095238095238,
+    "precision": 0.9333333333333333,
+    "recall": 0.9333333333333333,
+    "f1": 0.9333333333333333,
+    "confusion_matrix": [
+      [
+        27,
+        1
+      ],
+      [
+        1,
+        14
+      ]
+    ]
+  },
+  "average_precision": 0.968998778998779,
+  "majority_reference": {
+    "accuracy": 0.3488372093023256,
+    "balanced_accuracy": 0.5,
+    "precision": 0.3488372093023256,
+    "recall": 1.0,
+    "f1": 0.5172413793103449,
+    "confusion_matrix": [
+      [
+        0,
+        28
+      ],
+      [
+        0,
+        15
+      ]
+    ]
+  },
+  "manifest_sha256": "5e75db6e3921ac0af87d215171e7083d4339fa111fa760a7bbb468f27c20bb30",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "Pillow": "13.0.0"
+  },
+  "subgroups": {
+    "graphics=0": {
+      "images": 29,
+      "negative": 21,
+      "positive": 8,
+      "false_positives": 0,
+      "false_negatives": 1
+    },
+    "graphics=1": {
+      "images": 14,
+      "negative": 7,
+      "positive": 7,
+      "false_positives": 1,
+      "false_negatives": 0
+    },
+    "tape=0": {
+      "images": 15,
+      "negative": 11,
+      "positive": 4,
+      "false_positives": 1,
+      "false_negatives": 0
+    },
+    "tape=1": {
+      "images": 28,
+      "negative": 17,
+      "positive": 11,
+      "false_positives": 0,
+      "false_negatives": 1
+    },
+    "marks=0": {
+      "images": 41,
+      "negative": 26,
+      "positive": 15,
+      "false_positives": 1,
+      "false_negatives": 1
+    },
+    "marks=1": {
+      "images": 2,
+      "negative": 2,
+      "positive": 0,
+      "false_positives": 0,
+      "false_negatives": 0
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Midterm evidence and completion plan — 4 December 2026
+# Midterm evidence and completion plan â€” 4 December 2026
 
 Authority: https://www.apartsin.com/teaching/guides/midterm-presentation.html
 This replaces our informal six-box readiness summary. It is an evidence map,
@@ -37,9 +37,9 @@ does not help. No synthetic-data benefit has been measured so far.
 
 Primary sources, consulted 4 December 2026:
 
-1. https://www.techscience.com/cmc/v80n1/57406/html — sections 3–5, Tables 7–10.
-2. https://openaccess.thecvf.com/content/CVPR2023W/VISION/papers/Naumann_Parcel3D_Shape_Reconstruction_From_Single_RGB_Images_for_Applications_in_CVPRW_2023_paper.pdf — sections 3–5, Tables 1–2; full PDF inspected locally.
-3. https://arxiv.org/html/2503.13985v2 — sections 3–4, Tables 1–3 and limitations.
+1. https://www.techscience.com/cmc/v80n1/57406/html â€” sections 3â€“5, Tables 7â€“10.
+2. https://openaccess.thecvf.com/content/CVPR2023W/VISION/papers/Naumann_Parcel3D_Shape_Reconstruction_From_Single_RGB_Images_for_Applications_in_CVPRW_2023_paper.pdf â€” sections 3â€“5, Tables 1â€“2; full PDF inspected locally.
+3. https://arxiv.org/html/2503.13985v2 â€” sections 3â€“4, Tables 1â€“3 and limitations.
 
 Industry context (not counted among the three papers): Amazon Science's
 2022 article documents damage-like printed graphics as an inspection challenge:
@@ -142,25 +142,25 @@ accepted graphic variants are not two independent boxes.
 | Task | Owner | Target date | Expected output | Risk | Fallback |
 |---|---|---|---|---|---|
 | Expand source/group/attribute audit and reserve untouched real test data | Daniel | 7 Dec 2026 | Locked manifest and provenance notes | Too few independent designs | Report grouped development CV only; no unseen-design claim |
-| Generate matched generic/targeted edits on both labels | Daniel | 9 Dec 2026 | 20–30 reviewed candidates per method, logs | Artifacts or poor acceptance | Preserve real damage and restrict edit types; report negative feasibility results |
+| Generate matched generic/targeted edits on both labels | Daniel | 9 Dec 2026 | 20â€“30 reviewed candidates per method, logs | Artifacts or poor acceptance | Preserve real damage and restrict edit types; report negative feasibility results |
 | Compare real-only/generic/targeted under matched budgets | Daniel | 12 Dec 2026 | Same-fold metrics, seeds, error tables | Small or unstable changes | Report uncertainty and no-benefit result honestly |
 | Freeze decisions and evaluate untouched real images | Daniel | 15 Dec 2026 | Final test report if a valid test set exists | Group leakage or insufficient test data | Defer claims; keep evaluation explicitly exploratory |
 | Prepare final presentation and repository submission | Daniel | 18 Dec 2026 | Aligned PPT, code, figures and reproducibility notes | Date or scope changes | Update these internal targets once the official final date is known |
 
 ## Official midterm submission checklist
 
-- [x] Refined definition and proposal changes — this report, slides 2–3.
-- [x] Three scientific papers in a comparison table — above, slides 4–5.
-- [ ] Main task-specific dataset prepared - source export obtained and pilot reviewed; expanded labeling/grouping/splits remain in progress. See MAIN_DATASET_PLAN.md.
-- [x] EDA performed and interpreted — audit figures and interpretation above.
-- [x] Credible baseline implemented/evaluated — runnable baseline and predictions.
-- [x] Measurable initial results in tables and charts — metrics and comparison figures.
-- [x] Errors grouped with likely causes, frequency and possible remedies — table above.
-- [x] Trained/fine-tuned model planned or under way — both logistic regression and last-block fine-tuning actually trained.
-- [x] Concrete data/input-output/error examples — PPT and saved example figures.
-- [x] Completion plan with owner, dates, scope, risk and fallback — above.
+- [x] Refined definition and proposal changes â€” this report, slides 2â€“3.
+- [x] Three scientific papers in a comparison table â€” above, slides 4â€“5.
+- [x] Main task-specific dataset prepared - v1 has 219 accepted images and locked 133/43/43 train/validation/test splits. See MAIN_DATASET_STATUS.md.
+- [x] EDA performed and interpreted â€” audit figures and interpretation above.
+- [x] Credible baseline implemented/evaluated â€” runnable baseline and predictions.
+- [x] Measurable initial results in tables and charts â€” metrics and comparison figures.
+- [x] Errors grouped with likely causes, frequency and possible remedies â€” table above.
+- [x] Trained/fine-tuned model planned or under way â€” both logistic regression and last-block fine-tuning actually trained.
+- [x] Concrete data/input-output/error examples â€” PPT and saved example figures.
+- [x] Completion plan with owner, dates, scope, risk and fallback â€” above.
 
-Artifact coverage is not yet complete: the main dataset is in preparation and
-the reported EDA/results describe the pilot. Oral defense still requires Daniel to understand
+Presentation alignment is not yet complete: the main dataset report is current, while
+the numerical sections and slides referenced here describe the pilot. Oral defense still requires Daniel to understand
 and verify the material. Use `docs/MIDTERM_DEFENSE.md`; do not claim rehearsal
 or independent understanding has been completed by the assistant.

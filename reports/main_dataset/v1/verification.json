@@ -1,0 +1,12 @@
+{
+  "accepted_images": 219,
+  "source_hashes_checked_by_builder": true,
+  "unique_hashes": 219,
+  "known_group_overlap": 0,
+  "retained_pilot_images_train_only": true,
+  "validation_predictions": 43,
+  "test_predictions": 0,
+  "metrics_recomputed": true,
+  "manifest_hash": "5e75db6e3921ac0af87d215171e7083d4339fa111fa760a7bbb468f27c20bb30",
+  "limitations": "Group checks cover recorded components and reviewed links, not all unknowable physical identities."
+}

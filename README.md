@@ -4,10 +4,9 @@ Can targeted synthetic surface edits improve detection of visible cardboard punc
 
 ## Midterm deliverables
 
-**Dataset status (5 December):** the current results use an 82-image pilot.
-The main task-specific dataset is still being prepared; see the
-[main dataset construction plan](docs/MAIN_DATASET_PLAN.md). The deck documents
-pilot progress and will be updated after the expanded data review and rerun.
+**Main dataset v1 is prepared (5 December): 219 accepted images**, with 133 training, 43 validation and 43 reserved test images. The new real-only baseline got **41/43 validation predictions correct (95.35%)**, with one false alarm and one miss. Test images have not been evaluated. See the [main dataset report](docs/MAIN_DATASET_STATUS.md) and [baseline measurements](reports/main_dataset/v1/baseline_metrics.json).
+
+The existing presentation below still describes the earlier pilot and needs an update before submission. The main report is the current data/result reference.
 
 Start with the [PDF presentation](slides/Package_GenAI_Midterm_preview.pdf) or download the [PowerPoint](slides/Package_GenAI_Midterm.pptx). There are 13 main slides and three backups.
 
@@ -16,7 +15,7 @@ Start with the [PDF presentation](slides/Package_GenAI_Midterm_preview.pdf) or d
 - [Reproduction instructions](docs/REPRODUCE_MIDTERM.md).
 - [Data provenance](docs/DATA_SOURCES.md), [labeling rules](docs/LABELING_GUIDE.md) and [planned controlled experiment](docs/EXPERIMENT_PROTOCOL.md).
 
-## Measured results
+## Historical pilot results
 
 Same **82 real images, 66 source groups, three development folds** for both models.
 
@@ -58,4 +57,4 @@ The demo requires the locally trained checkpoint and runs on CPU. First-time tra
 
 The target is a visible unintended hole/through-tear. Printing, dirt and tape alone are negative; crushing alone is not the target defect. This does not assess contents or shipping safety.
 
-Midterm artifacts document progress against the [professor's requirements](https://www.apartsin.com/teaching/guides/midterm-presentation.html). Main dataset preparation and oral rehearsal remain incomplete. The PDF is a raster preview; open the PowerPoint before presenting. Publisher metadata declares CC BY 4.0, but upstream ownership of individual stock photographs is not independently verified; raw images are not redistributed here.
+Midterm artifacts document progress against the [professor's requirements](https://www.apartsin.com/teaching/guides/midterm-presentation.html). Main dataset preparation and its baseline run are complete for v1. Presentation alignment and oral rehearsal remain incomplete. The PDF is a raster preview; open the PowerPoint before presenting. Publisher metadata declares CC BY 4.0, but upstream ownership of individual stock photographs is not independently verified; raw images are not redistributed here.
