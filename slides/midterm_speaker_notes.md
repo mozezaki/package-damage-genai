@@ -20,25 +20,25 @@ Opening, 30 seconds. The goal is to detect visible holes and through-tears even 
 
 50 seconds. The results use different metrics and datasets and cannot be ranked against ours. Parcel3D already adds logos and labels. Our proposed contribution is an empirical targeted-versus-generic experiment on real photographs. Novelty is still a carefully bounded hypothesis.
 
-## 6. The dataset is small, imbalanced and auditable
+## 6. Main dataset v1: 219 accepted real images
 
-45 seconds. 139 hand-sorted candidates from the 3972-file BoxCondition export. All 139 match source hashes and decode; 33 uncertain plus 24 additional exclusions leave 82. Every candidate is 640x640. Publisher metadata declares CC BY 4.0; upstream stock-photo ownership is not independently verified. Do not call it 82 independent boxes.
+45 seconds. 419 images were reviewed across the pilot and two new batches. 117 were held or uncertain; 83 of the remaining 302 were excluded during screening. This leaves 219 accepted images, 107 positives and 112 negatives. All decode and match source hashes; all are 640 by 640. The 300-image target was aspirational, not a course requirement.
 
-## 7. The model sees pixels, not our folder names
+## 7. Reserve real test data; keep related images together
 
-35 seconds. Original broad damage labels were replaced by the reviewed puncture labels. Images are resized to 224 without cropping away edge damage, then normalized. Score values are not calibrated probabilities. All example images shown here are from the published development collection.
+40 seconds. Splits were fixed before model results. Conservative filename, perceptual and visual links approximate related boxes. They do not prove physical independence. All 75 retained pilot images and identified relatives stay in training. No recorded group crosses splits. Test images were labeled and screened but never evaluated by the model.
 
-## 8. Two trained approaches, the same evaluation folds
+## 8. A reproducible real-only baseline
 
-45 seconds. The first classifier is genuinely trained logistic regression on frozen pretrained features. The alternative adapts the last residual block and head. Each held-out fold is predicted by a model trained on the other two. No validation-based checkpoint selection; eight fixed epochs. This is development CV with no final test.
+45 seconds. The feature extractor is pretrained and frozen. Only logistic regression is fitted, after fitting the scaler on training images. No synthetic examples or parameter search were used. Padding retains the whole photograph. Test rows are excluded before feature extraction.
 
-## 9. A small gain, with a real tradeoff
+## 9. 41 of 43 validation images classified correctly
 
-50 seconds. Read the counts, not just accuracy. Fine-tuning gains one correct image, reducing false alarms by three but adding two misses. This is not compelling evidence of superiority. No generated image trained either model. Bootstrap interval is descriptive, and no deployment claim is justified.
+50 seconds. Accuracy is 95.35 percent and balanced accuracy 94.88 percent. There is one false alarm and one missed puncture. A constant negative rule would get 65.12 percent. This is one small validation set, not final-test performance. It cannot be compared as a controlled improvement over the old 82-image pilot. No synthetic benefit has been measured.
 
-## 10. Errors point to experiments, not proven causes
+## 10. Two errors suggest hypotheses, not causes
 
-45 seconds. These are baseline errors; the category counts total 18. Crushed negatives dominate false alarms. Printed/taped and edge damage appear among misses. These are visible contexts and suspected mechanisms, not proof of model attention or evidence that graphics caused the mistake.
+45 seconds. The miss shows a tear with tape and a complex scene. The false alarm shows printing and a folded or crushed corner. These contexts do not reveal where the model looked. Fourteen validation images have graphics, with one false alarm; the other 29 have one miss. Graphics are not established as the dominant problem. Do not change labels or discard errors after observing predictions.
 
 ## 11. Generate the distraction; preserve the real defect
 
@@ -50,15 +50,15 @@ Opening, 30 seconds. The goal is to detect visible holes and through-tears even 
 
 ## 13. A completion plan based on the current evidence
 
-45 seconds. These are internal dates, not an official final deadline. Daniel owns each task. First strengthen the data and reserve untouched real evaluation data. Then generate matched edits on both classes and compare equal budgets. Negative results are valid. The final task is the presentation and repository submission.
+45 seconds. These are internal dates, not an official final deadline. Daniel owns each task. The first main dataset and reserved test are now fixed. Then generate matched edits on both classes and compare equal budgets. Negative results are valid. The final task is the presentation and repository submission.
 
-## 14. Detailed metrics and uncertainty
+## 14. Historical pilot: a different dataset and protocol
 
-Appendix. Do not interpret confidence intervals as full training uncertainty. This bootstrap resamples known groups from fixed out-of-fold predictions. The interval includes the uncertainty of sampling this collection, not new seeds or domain shift.
+Appendix. These results are historical: 82 images in three grouped folds, before main v1. They are not a second model on the new split. Do not interpret confidence intervals as full training uncertainty. This bootstrap resamples known groups from fixed out-of-fold predictions. The interval includes the uncertainty of sampling this collection, not new seeds or domain shift.
 
 ## 15. Scope, reproducibility and remaining limits
 
-Appendix. Main results are reproducible with the original source files, reviewed manifest, fixed folds and scripts. Exact package versions are recorded. Remaining issues include source ownership, subjective labels, unknown physical identities, small sample size and lack of untouched test data. Do not imply synthetic improvement has been established.
+Appendix. Main results are reproducible with the original source files, reviewed manifest, fixed folds and scripts. Exact package versions are recorded. Remaining issues include source ownership, subjective labels, unknown physical identities, small sample size and only 43 reserved test images. Do not imply synthetic improvement has been established.
 
 ## 16. Sources and artifact map
 

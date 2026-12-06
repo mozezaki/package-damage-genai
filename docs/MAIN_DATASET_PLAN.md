@@ -4,8 +4,7 @@
 
 The source export is obtained; the 82-image development pilot is complete.
 The main puncture-specific dataset v1 is now prepared with 219 accepted images; see [the current report](MAIN_DATASET_STATUS.md). The
-existing slides describe pilot results and must be updated after the main data
-review and model rerun. Synthetic training data are a separate pending stage.
+slides now distinguish the main dataset validation result from historical pilot results. Synthetic training data are a separate pending stage.
 
 Working scope: aim for roughly 300 usable real photographs if the source has
 enough distinct, clearly labeled groups. This is a planning target, not a course
@@ -70,4 +69,4 @@ remain local; public preparation summaries contain aggregate counts only.
 - [x] Main manifest and class/group counts fixed.
 - [x] Independent real test allocation fixed, or its absence explicitly disclosed.
 - [x] Main-data EDA and baseline run completed.
-- [ ] Presentation, report and readiness checklist updated to those actual results.
+- [x] Presentation, report and readiness checklist updated to those actual results (6 December).

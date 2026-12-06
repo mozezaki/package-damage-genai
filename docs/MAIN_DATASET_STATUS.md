@@ -66,16 +66,10 @@ See [data_summary.json](../reports/main_dataset/v1/data_summary.json),
 [baseline_metrics.json](../reports/main_dataset/v1/baseline_metrics.json), and
 [verification.json](../reports/main_dataset/v1/verification.json).
 
-The per-image manifest, predictions and review decisions are currently retained
-locally pending explicit publication approval. With the local manifest and source
-export, reproduce from the repository root using:
+The approved [per-image manifest](../reports/main_dataset/v1/manifest.csv), predictions and review decisions are published. See the [full report](MAIN_DATASET_V1.md). With the source export, reproduce from the repository root using:
 
 ```powershell
 python scripts/run_main_baseline.py --manifest reports/main_dataset/v1/manifest.csv --dataset PATH_TO_BOXCONDITION_V1 --output outputs/main_dataset/baseline_reproduction
 ```
 
-A fresh GitHub clone alone cannot reproduce the main-data run until those records
-are supplied. Raw images and weights remain local. The old pilot presentation
-still needs updating to this main-data result before submission. Next experimental
-work is matched generic/targeted synthesis from training sources only, followed
-by the same validation protocol. Keep final test evaluation reserved.
+The source image export is required for reproduction; raw images and weights remain local. The presentation now includes the main dataset and validation result, with the earlier pilot clearly labeled as historical. Next: matched generic/targeted synthesis from training sources only, followed by the same validation protocol. Keep final test evaluation reserved.

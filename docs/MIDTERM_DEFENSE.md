@@ -1,3 +1,15 @@
+# Current main dataset: explain these first
+
+- 219 accepted real images: 107 punctured, 112 negative.
+- Train 133, validation 43, reserved test 43. All retained pilot relatives are training-only.
+- Frozen ResNet18 features with trained balanced logistic regression: 41/43 correct, 95.35% accuracy, 94.88% balanced accuracy. One false alarm and one miss.
+- This is validation, not final-test performance. Synthetic improvement has not been tested.
+- 163 conservative groups are not 163 verified independent boxes.
+- Graphics are a research hypothesis, not an established dominant error cause.
+- Next: equal-budget generic versus targeted synthesis, using training sources only.
+
+The following questions describe the earlier 82-image pilot. Do not mix its cross-validation results with main v1.
+
 # Midterm explanation and rehearsal
 
 Use slides 1–13 for a roughly ten-minute presentation. Slides 14–16 are backup.

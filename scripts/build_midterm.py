@@ -87,9 +87,9 @@ def main():
                 cell.text=str(value)
                 for p in cell.text_frame.paragraphs:p.font.name='Aptos';p.font.size=Pt(font);p.font.color.rgb=RGBColor.from_string(TEAL if i==0 else WHITE);p.font.bold=i==0
         return shape
-    s=slide('Punctures or printed graphics?', 'Opening, 30 seconds. The goal is to detect visible holes and through-tears even when box appearance is distracting. We have measured real-image baselines and tested generation; synthetic benefit remains unproven.','PACKAGE GENAI / 04 DEC 2026')
+    s=slide('Punctures or printed graphics?', 'Opening, 30 seconds. The goal is to detect visible holes and through-tears even when box appearance is distracting. We have measured real-image baselines and tested generation; synthetic benefit remains unproven.','PACKAGE GENAI / 06 DEC 2026')
     text(s,.65,2,7,1.5,'Targeted synthetic data for\nvisible package inspection',34,TEAL,True)
-    text(s,.65,4.1,7,1.3,'82 reviewed images · 66 source groups\nTwo trained approaches · Traced generation trials',23)
+    text(s,.65,4.1,7,1.3,'219 images / 163 conservative groups\nReal-only baseline / Generation trials',23)
     image(s,LOCAL/'positive.jpg',8.1,1.8,4.4,4.8)
     s=slide('A narrow target with a practical cost','40 seconds. Users are parcel-inspection operators. False positives cause extra inspections; false negatives miss visible defects. Neither prediction proves contents safety. A dent without a hole is negative for this task. Explicitly distinguish physical damage from our target label.')
     text(s,.65,1.95,7.5,3.7,'Input: one RGB photograph of a cardboard box\nOutput: visible puncture / through-tear, or no visible target defect\nFalse alarm → extra manual inspection\nMiss → visible defect passes inspection',25)
@@ -110,27 +110,26 @@ def main():
         ['Kim & Lee','mAP: 0.94 → 0.98 with staged appearance/status detection','Private controlled-setting data → evaluate real photographs and error types'],
         ['Parcel3D','Mesh AP50: 70.7 synthetic damaged; 32.3 real intact (different subsets)','Domain gap; real damaged labels absent → no sim-to-real or logo novelty claim'],
         ['DefectFill','Bottle localization AP: 0.96 vs reproduced AnoDiff 0.91','Needs defect references/masks → review outputs; preserve observed damage']],widths=[2,4.8,5.4],font=16)
-    s=slide('The dataset is small, imbalanced and auditable','45 seconds. 139 hand-sorted candidates from the 3972-file BoxCondition export. All 139 match source hashes and decode; 33 uncertain plus 24 additional exclusions leave 82. Every candidate is 640x640. Publisher metadata declares CC BY 4.0; upstream stock-photo ownership is not independently verified. Do not call it 82 independent boxes.','DATA / EDA')
-    image(s,OUT/'data_overview.png',.6,1.8,12.1,3.8)
-    text(s,.65,5.85,12,1.05,'64.6% positives → class weighting + balanced accuracy\nAlternate views → group-aware folds; 66 groups, not 82 independent boxes',22)
-    s=slide('The model sees pixels, not our folder names','35 seconds. Original broad damage labels were replaced by the reviewed puncture labels. Images are resized to 224 without cropping away edge damage, then normalized. Score values are not calibrated probabilities. All example images shown here are from the published development collection.','CONCRETE INPUT / OUTPUT')
-    image(s,LOCAL/'negative.jpg',.65,1.95,3.7,3.7);image(s,LOCAL/'positive.jpg',4.8,1.95,3.7,3.7);image(s,LOCAL/'input_224.png',9.2,2.4,2.7,2.7)
-    text(s,.7,5.85,3.8,.8,'ID 24: no visible puncture',19,TEAL)
-    bp79=float(idmap['79']['probability_punctured']);fp79=float(next(r for r in fpred if r['id']=='79')['probability_punctured'])
-    text(s,4.85,5.75,3.85,1.05,f'ID 79: true label 1\nFrozen: 0 (score {bp79:.2f})\nFine-tuned: 1 (score {fp79:.2f})',16,ORANGE)
-    text(s,9.0,5.55,3.5,1,'640×640 → 224×224\nImageNet normalization',18)
-    s=slide('Two trained approaches, the same evaluation folds','45 seconds. The first classifier is genuinely trained logistic regression on frozen pretrained features. The alternative adapts the last residual block and head. Each held-out fold is predicted by a model trained on the other two. No validation-based checkpoint selection; eight fixed epochs. This is development CV with no final test.','BASELINE / INITIAL ALTERNATIVE')
-    table(s,['Reference','Frozen features + LR','Fine-tuned ResNet18'],[
-        ['Training-fold majority','ImageNet ResNet18 → 512 features','ImageNet initialization'],
-        ['No image learning','Scaler + balanced logistic regression\nC=1; threshold=0.5','Last block + head; 8 epochs\nAdamW 1e-4; batch 16'],
-        ['Same evaluation images','3 fixed grouped folds\n82 images / 66 groups','Same folds; mild flip/brightness\nNo checkpoint tuning']],font=18)
-    s=slide('A small gain, with a real tradeoff','50 seconds. Read the counts, not just accuracy. Fine-tuning gains one correct image, reducing false alarms by three but adding two misses. This is not compelling evidence of superiority. No generated image trained either model. Bootstrap interval is descriptive, and no deployment claim is justified.','INITIAL MEASURABLE RESULTS')
-    image(s,OUT/'model_comparison.png',.65,1.8,12,3.9)
-    text(s,.7,5.9,12,.9,'Fine-tuning: 79.3% accuracy · 75.4% balanced accuracy\nThree fewer false alarms, but two additional missed punctures',23,TEAL)
-    s=slide('Errors point to experiments, not proven causes','45 seconds. These are baseline errors; the category counts total 18. Crushed negatives dominate false alarms. Printed/taped and edge damage appear among misses. These are visible contexts and suspected mechanisms, not proof of model attention or evidence that graphics caused the mistake.','ERROR ANALYSIS')
-    for j,i in enumerate([0,3,69,79]):image(s,LOCAL/f'error_{i}.jpg',.65+j*3.1,1.9,2.85,2.85)
-    for j,caption in enumerate(['Crushed negative\nFalse alarm','Taped negative\nFalse alarm','Corner tear\nMissed defect','Side tear\nMissed defect']):text(s,.7+j*3.1,4.9,2.9,1,caption,18)
-    text(s,.7,6.1,12,.65,'14 false alarms: deformation 8 · tape/creases 4 · scene scale 1 · graphic/source 1\n4 misses: printed/taped damage 2 · corner/side tear 2',16,MUTED)
+    s=slide('Main dataset v1: 219 accepted real images','45 seconds. 419 images were reviewed across the pilot and two new batches. 117 were held or uncertain; 83 of the remaining 302 were excluded during screening. This leaves 219 accepted images, 107 positives and 112 negatives. All decode and match source hashes; all are 640 by 640. The 300-image target was aspirational, not a course requirement.','DATA / EDA')
+    table(s,['Stage','Images','Meaning'],[
+        ['Reviewed','419','Pilot + two new human-reviewed batches'],
+        ['Held / uncertain','117','Excluded before decisive-label screening'],
+        ['Further exclusions','83','Scope, ambiguity or photographic provenance'],
+        ['Accepted v1','219','107 punctured / 112 not punctured']],widths=[3.3,1.4,7.5],font=19)
+    s=slide('Reserve real test data; keep related images together','40 seconds. Splits were fixed before model results. Conservative filename, perceptual and visual links approximate related boxes. They do not prove physical independence. All 75 retained pilot images and identified relatives stay in training. No recorded group crosses splits. Test images were labeled and screened but never evaluated by the model.','DATA / LEAKAGE CONTROL')
+    table(s,['Split','Images','Negative / positive','Groups'],[
+        ['Training','133','56 / 77','82'],['Validation','43','28 / 15','43'],['Reserved test','43','28 / 15','38'],
+        ['Total','219','112 / 107','163 conservative groups']],font=20)
+    s=slide('A reproducible real-only baseline','45 seconds. The feature extractor is pretrained and frozen. Only logistic regression is fitted, after fitting the scaler on training images. No synthetic examples or parameter search were used. Padding retains the whole photograph. Test rows are excluded before feature extraction.','BASELINE / PROTOCOL')
+    text(s,.7,1.95,12,4.9,'Whole image: pad to square, resize to 224 x 224\nFrozen ImageNet ResNet18: 512 features\nTraining-only StandardScaler + balanced logistic regression\nC = 1; seed = 42; fixed decision threshold = 0.5\nTrain on 133 images; measure on 43 validation images\n43 reserved test images: not loaded or evaluated',25)
+    s=slide('41 of 43 validation images classified correctly','50 seconds. Accuracy is 95.35 percent and balanced accuracy 94.88 percent. There is one false alarm and one missed puncture. A constant negative rule would get 65.12 percent. This is one small validation set, not final-test performance. It cannot be compared as a controlled improvement over the old 82-image pilot. No synthetic benefit has been measured.','INITIAL MEASURABLE RESULTS')
+    table(s,['Measure','Validation result','Interpretation'],[
+        ['Accuracy','95.35%','41 / 43 correct'],['Balanced accuracy','94.88%','Mean recall across the two classes'],
+        ['Precision / recall / F1','93.33% each','14 detected punctures; 1 miss; 1 false alarm'],
+        ['Confusion matrix','TN 27 / FP 1 / FN 1 / TP 14','43 real validation images']],widths=[3.8,3.0,5.4],font=18)
+    s=slide('Two errors suggest hypotheses, not causes','45 seconds. The miss shows a tear with tape and a complex scene. The false alarm shows printing and a folded or crushed corner. These contexts do not reveal where the model looked. Fourteen validation images have graphics, with one false alarm; the other 29 have one miss. Graphics are not established as the dominant problem. Do not change labels or discard errors after observing predictions.','ERROR ANALYSIS')
+    image(s,ROOT/'outputs/main_dataset/final_audit/main_validation_errors.jpg',.7,1.8,11.9,4.6)
+    text(s,.7,6.5,12,.35,'One missed puncture + one false alarm. Synthetic improvement remains a hypothesis.',18,TEAL)
     s=slide('Generate the distraction; preserve the real defect','45 seconds. Eighteen candidates across four traced batches. The hole-generation route failed in several ways. The promising alternative adds printed graphics to a real punctured source. The edit mask is above the protected tear; pixel equality is checked. Two variants share one source and are not training evidence.','GENAI / CONTROLLED ITERATION')
     image(s,LOCAL/'positive.jpg',.65,1.8,3.8,3.8)
     image(s,ROOT/'outputs/synthetic_feasibility_v4/graphic_above_damage_label1_seed43/mask.png',4.75,1.8,3.8,3.8)
@@ -139,21 +138,21 @@ def main():
     s=slide('Rejected outputs are part of the result','35 seconds. Four early positives had no hole. Some outputs looked like a miniature box; sharper source images still caused halos and changed lettering. We preserve failed trials and do not trust a prompt as a label. Counts cover the four reviewed batches only, not every historical attempt.','GENERATION / QUALITY CONTROL')
     image(s,ROOT/'outputs/synthetic_feasibility_v2/review_crops_00.jpg',.65,1.85,8.1,4.5)
     text(s,9,2,3.7,4.4,'18 traced candidates\n5 valid-label controls\n9 rejected\n2 hole prototypes\n2 visual pilot variants\n0 used in training',22)
-    s=slide('A completion plan based on the current evidence','45 seconds. These are internal dates, not an official final deadline. Daniel owns each task. First strengthen the data and reserve untouched real evaluation data. Then generate matched edits on both classes and compare equal budgets. Negative results are valid. The final task is the presentation and repository submission.','COMPLETION PLAN')
+    s=slide('A completion plan based on the current evidence','45 seconds. These are internal dates, not an official final deadline. Daniel owns each task. The first main dataset and reserved test are now fixed. Then generate matched edits on both classes and compare equal budgets. Negative results are valid. The final task is the presentation and repository submission.','COMPLETION PLAN')
     table(s,['Task / owner: Daniel','Target','Output','Risk → fallback'],[
-        ['Data, groups, untouched test','7 Dec','Locked manifest','Too few designs → development CV only'],
+        ['Data, groups, untouched test','Done','219 images / fixed splits','Unknown relatives remain possible'],
         ['Matched generic / targeted edits','9 Dec','20–30 reviewed per method','Artifacts → restrict edit types'],
         ['Controlled comparison','12 Dec','Metrics / seeds / errors','Unstable gain → report uncertainty'],
         ['Frozen final evaluation','15 Dec','Real-test report if valid','Leakage → defer final claims'],
         ['Final PPT + repository submission','18 Dec','Aligned deliverables','Date change → revise internal targets']],widths=[4.1,1.1,2.8,4.2],font=15)
-    s=slide('Detailed metrics and uncertainty','Appendix. Do not interpret confidence intervals as full training uncertainty. This bootstrap resamples known groups from fixed out-of-fold predictions. The interval includes the uncertainty of sampling this collection, not new seeds or domain shift.','APPENDIX / RESULTS')
+    s=slide('Historical pilot: a different dataset and protocol','Appendix. These results are historical: 82 images in three grouped folds, before main v1. They are not a second model on the new split. Do not interpret confidence intervals as full training uncertainty. This bootstrap resamples known groups from fixed out-of-fold predictions. The interval includes the uncertainty of sampling this collection, not new seeds or domain shift.','APPENDIX / HISTORICAL 82-IMAGE PILOT')
     image(s,OUT/'confusion_matrices.png',.65,1.8,7.7,4.6)
     lo,hi=comparison['paired_group_bootstrap_95_interval']
     text(s,8.7,2,3.95,4.5,f"Puncture recall\n92.5% → 88.7%\nPrecision\n77.8% → 81.0%\nAccuracy change: +1.2 pp\nGroup bootstrap: {lo*100:.1f} to {hi*100:.1f} pp",21)
-    s=slide('Scope, reproducibility and remaining limits','Appendix. Main results are reproducible with the original source files, reviewed manifest, fixed folds and scripts. Exact package versions are recorded. Remaining issues include source ownership, subjective labels, unknown physical identities, small sample size and lack of untouched test data. Do not imply synthetic improvement has been established.','APPENDIX / HONEST LIMITS')
-    text(s,.7,1.9,11.9,4.8,'Published: reviewed hashes/groups/folds, scripts, metrics and generation logs\nSource: BoxCondition v1; local export declares CC BY 4.0\nUpstream stock-photo provenance is not independently verified\nNo untouched final test set; groups are a conservative approximation\nNo measured synthetic-data benefit; no calibrated confidence scores\nOne small collection is not a deployment benchmark',24)
+    s=slide('Scope, reproducibility and remaining limits','Appendix. Main results are reproducible with the original source files, reviewed manifest, fixed folds and scripts. Exact package versions are recorded. Remaining issues include source ownership, subjective labels, unknown physical identities, small sample size and only 43 reserved test images. Do not imply synthetic improvement has been established.','APPENDIX / HONEST LIMITS')
+    text(s,.7,1.9,11.9,4.8,'Published: reviewed hashes/groups/folds, scripts, metrics and generation logs\nSource: BoxCondition v1; local export declares CC BY 4.0\nUpstream stock-photo provenance is not independently verified\n43 real test images reserved; groups are a conservative approximation\nNo measured synthetic-data benefit; no calibrated confidence scores\nOne small collection is not a deployment benchmark',24)
     s=slide('Sources and artifact map','Appendix. All paper results are attributed and not directly compared to our metrics. The midterm report contains the full comparison, error counts and dated plan. Slide images are illustrative excerpts from the attributed development dataset; source files are not packaged separately.','APPENDIX / REFERENCES')
-    text(s,.65,1.85,12.1,4.95,'Kim & Lee (2024), CMC 80(1), 195–215. doi:10.32604/cmc.2024.052070\nNaumann et al. (2023), Parcel3D, CVPR Workshops. arXiv:2304.08994\nSong et al. (2025), DefectFill, CVPR. arXiv:2503.13985\nData: ttttt / BoxCondition v1, Roboflow; publisher declares CC BY 4.0\nGuide: apartsin.com/teaching/guides/midterm-presentation.html\nRepository: github.com/mozezaki/package-damage-genai\nFull evidence: docs/MIDTERM_REVIEW.md; reports/midterm/',19)
+    text(s,.65,1.85,12.1,4.95,'Kim & Lee (2024), CMC 80(1), 195–215. doi:10.32604/cmc.2024.052070\nNaumann et al. (2023), Parcel3D, CVPR Workshops. arXiv:2304.08994\nSong et al. (2025), DefectFill, CVPR. arXiv:2503.13985\nData: ttttt / BoxCondition v1, Roboflow; publisher declares CC BY 4.0\nGuide: apartsin.com/teaching/guides/midterm-presentation.html\nRepository: github.com/mozezaki/package-damage-genai\nCurrent evidence: docs/MAIN_DATASET_V1.md; reports/main_dataset/v1/',19)
     prs.save(SLIDES/'Package_GenAI_Midterm.pptx')
     (SLIDES/'midterm_outline.json').write_text(json.dumps(outline,indent=2))
     (SLIDES/'midterm_speaker_notes.md').write_text('# Midterm speaker notes\n\n'+'\n\n'.join(f"## {r['slide']}. {r['title']}\n\n{r['speaker_notes']}" for r in outline),encoding='utf-8')

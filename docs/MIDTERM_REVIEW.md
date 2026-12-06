@@ -160,7 +160,6 @@ accepted graphic variants are not two independent boxes.
 - [x] Concrete data/input-output/error examples â€” PPT and saved example figures.
 - [x] Completion plan with owner, dates, scope, risk and fallback â€” above.
 
-Presentation alignment is not yet complete: the main dataset report is current, while
-the numerical sections and slides referenced here describe the pilot. Oral defense still requires Daniel to understand
+The presentation is aligned with main dataset v1 as of 6 December. Numerical sections here remain a historical pilot record; use MAIN_DATASET_V1.md for current results. Oral defense still requires Daniel to understand
 and verify the material. Use `docs/MIDTERM_DEFENSE.md`; do not claim rehearsal
 or independent understanding has been completed by the assistant.

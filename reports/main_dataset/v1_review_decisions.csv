@@ -1,0 +1,303 @@
+id,decision,reason
+pilot_0,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_1,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_2,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_3,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_4,exclude_v1,Multiple boxes without fixed target crop.
+pilot_5,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_6,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_9,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_10,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_11,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_12,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_13,exclude_v1,Photographic provenance unresolved for render-like depiction.
+pilot_14,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_15,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_16,exclude_v1,Multiple boxes without fixed target crop.
+pilot_18,exclude_v1,Flat/close-up packaging surface; whole-box scope unclear.
+pilot_19,exclude_v1,Flat/close-up packaging surface; whole-box scope unclear.
+pilot_21,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_23,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_24,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_27,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_28,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_29,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_31,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_32,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_33,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_34,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_37,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_38,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_40,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_41,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_42,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_43,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_44,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_45,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_46,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_50,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_51,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_52,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_53,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_54,exclude_v1,Through-tear not sufficiently clear for conservative v1 inclusion.
+pilot_55,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_56,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_57,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_58,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_60,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_62,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_63,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_64,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_65,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_67,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_69,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_70,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_71,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_73,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_76,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_77,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_78,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_79,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_80,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_81,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_83,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_84,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_85,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_86,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_87,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_88,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_89,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_90,exclude_v1,Through-tear not sufficiently clear for conservative v1 inclusion.
+pilot_91,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_92,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_93,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_94,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_95,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_96,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_97,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_98,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_99,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_102,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_103,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_104,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+pilot_105,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3672,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3706,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0092,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1995,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3737,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3959,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3884,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_3696,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3848,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3922,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_0094,exclude_v1,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.
+source_3887,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2731,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_3837,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_1436,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_1941,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3014,exclude_v1,Illustration/render-like depiction: hold from real-photograph dataset pending provenance.
+source_3752,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0055,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3880,exclude_v1,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.
+source_2608,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0053,exclude_v1,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.
+source_3700,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3765,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0097,exclude_v1,Illustration/render-like depiction: hold from real-photograph dataset pending provenance.
+source_3958,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3800,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2502,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2190,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3900,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0851,exclude_v1,Through-tear visibility or label ambiguity requires full-resolution adjudication.
+source_0041,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3956,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3823,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3850,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3949,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_3692,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3670,exclude_v1,Opened/disassembled package: assess unintended through-tear separately from open flaps.
+source_3561,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_0009,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3906,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_3714,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0046,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3694,exclude_v1,Opened/disassembled package: assess unintended through-tear separately from open flaps.
+source_3528,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_0007,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3162,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3753,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3180,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3774,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3927,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_3879,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3961,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2961,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3033,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3675,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3872,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_0751,exclude_v1,Opened/disassembled package: assess unintended through-tear separately from open flaps.
+source_0059,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_1215,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3690,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0052,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0124,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0058,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3894,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1091,exclude_v1,Opened/disassembled package: assess unintended through-tear separately from open flaps.
+source_3688,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0116,exclude_v1,Opened/disassembled package: assess unintended through-tear separately from open flaps.
+source_3942,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3813,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3803,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3220,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3913,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3808,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3699,exclude_v1,Through-tear visibility or label ambiguity requires full-resolution adjudication.
+source_3378,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2006,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1424,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_3818,exclude_v1,Multiple boxes: target selection or crop required before inclusion.
+source_3893,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3957,exclude_v1,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.
+source_3869,exclude_v1,Illustration/render-like depiction: hold from real-photograph dataset pending provenance.
+source_3788,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3794,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3680,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0191,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3901,exclude_v1,Illustration/render-like depiction: hold from real-photograph dataset pending provenance.
+source_0060,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1977,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0687,exclude_v1,Opened/disassembled package: assess unintended through-tear separately from open flaps.
+source_3809,exclude_v1,Through-tear visibility or label ambiguity requires full-resolution adjudication.
+source_0077,exclude_v1,Catalog/render-like appearance: photograph provenance needs verification; not automatically declared synthetic.
+source_3801,exclude_v1,Through-tear visibility or label ambiguity requires full-resolution adjudication.
+source_2739,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3891,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0080,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0078,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2041,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1308,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3828,exclude_v1,Photographic provenance unresolved for catalog/mockup-like depiction.
+source_3816,exclude_v1,Through-tear or negative label ambiguous.
+source_3767,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1221,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0089,exclude_v1,Illustration/mockup/render-like depiction.
+source_0076,exclude_v1,Photographic provenance unresolved for catalog/mockup-like depiction.
+source_0765,exclude_v1,Opened/disassembled package; target tear versus intended opening unclear.
+source_2973,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3029,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3905,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3871,exclude_v1,Photographic provenance unresolved for catalog/mockup-like depiction.
+source_3885,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3657,exclude_v1,Illustration/mockup/render-like depiction.
+source_3937,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_3089,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_1929,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3945,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_0100,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3852,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_3970,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2805,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0004,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3870,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_3968,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_3849,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_0001,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3931,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3807,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0083,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3815,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2487,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_2059,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0903,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3423,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0858,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2246,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3756,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3888,exclude_v1,Photographic provenance unresolved for catalog/mockup-like depiction.
+source_2622,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0012,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3738,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0010,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3907,exclude_v1,Illustration/mockup/render-like depiction.
+source_0064,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0006,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3773,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3912,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_3954,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_1540,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1896,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1460,exclude_v1,Illustration/mockup/render-like depiction.
+source_1542,exclude_v1,Opened/disassembled package; target tear versus intended opening unclear.
+source_2773,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3910,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1284,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0814,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2054,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3946,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0096,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_1231,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1999,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3882,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0559,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3452,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3199,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2212,exclude_v1,Through-tear or negative label ambiguous.
+source_2085,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_3674,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3829,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3754,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3890,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3932,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3695,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2810,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3708,exclude_v1,Opened/disassembled package; target tear versus intended opening unclear.
+source_3933,exclude_v1,Photographic provenance unresolved for catalog/mockup-like depiction.
+source_3889,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3924,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_0084,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_1482,exclude_v1,Through-tear or negative label ambiguous.
+source_0069,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0044,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0329,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2022,exclude_v1,Opened/disassembled package; target tear versus intended opening unclear.
+source_0057,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0051,exclude_v1,Photographic provenance unresolved for catalog/mockup-like depiction.
+source_0735,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3825,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3260,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3923,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1454,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3019,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3345,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_0045,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0674,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3911,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_3947,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_3652,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1256,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1224,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3186,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3853,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3824,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0736,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_0054,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0005,exclude_v1,Opened/disassembled package; target tear versus intended opening unclear.
+source_3749,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0109,exclude_v1,Opened/disassembled package; target tear versus intended opening unclear.
+source_0086,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_0821,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3874,exclude_v1,Illustration/mockup/render-like depiction.
+source_3221,exclude_v1,Multiple boxes or collage without a fixed single target.
+source_1755,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3739,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_0889,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_3646,exclude_v1,Illustration/mockup/render-like depiction.
+source_3926,exclude_v1,Photographic provenance unresolved for catalog/mockup-like depiction.
+source_3107,exclude_v1,Illustration/mockup/render-like depiction.
+source_3687,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_1268,keep,Visible label supported by contact-sheet review; no identified scope exclusion.
+source_2096,keep,Visible label supported by contact-sheet review; no identified scope exclusion.

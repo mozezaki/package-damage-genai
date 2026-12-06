@@ -1,3 +1,15 @@
+# Reproduce the current main baseline
+
+From the repository root, with dependencies installed and the original BoxCondition v1 image export available:
+
+```powershell
+python scripts/run_main_baseline.py --manifest reports/main_dataset/v1/manifest.csv --dataset PATH_TO_BOXCONDITION_V1 --output outputs/main_dataset/baseline_reproduction
+```
+
+This uses the published fixed split and does not evaluate the reserved test set. The source image export and pretrained weights are required separately.
+
+## Historical pilot workflow
+
 # Reproduce the measured midterm results
 
 Obtain the BoxCondition v1 folder export separately and place it under
