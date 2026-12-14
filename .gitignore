@@ -24,3 +24,9 @@ checkpoints/
 Thumbs.db
 .DS_Store
 
+
+# Private presenter materials
+slides/*speaker*
+slides/*outline*
+docs/*DEFENSE*
+~$*

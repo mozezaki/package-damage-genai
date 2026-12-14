@@ -13,10 +13,6 @@ Printing, tape, dirt, stickers, straps, creases and crushing alone are not posit
 
 ## Manifest and grouping
 
-The authoritative midterm labels are in [reviewed_manifest.csv](../reports/midterm/reviewed_manifest.csv). It records image ID, relative path, SHA256, label, decision, physical group, fold and review notes. Training uses only `decision=keep`.
+The [main manifest](../reports/main_dataset/v1/manifest.csv) records the binary label, source path, hash, split, surface annotations and related-image group. Blank surface annotations mean unknown. The original broad damaged/undamaged labels do not define the puncture task.
 
-Keep repeated views, source-scene crops and generated derivatives in the same physical group. Keep artwork-family annotations separately when testing unseen designs. Do not select a final test set based on classifier errors.
-
-For future collection, `scripts/prepare_pilot_baseline.py` inventories folders named `punctured`, `not_punctured` and `uncertain` and creates review sheets. An inventory is not approval: resolve labels and groups before training. The current midterm collection is already reviewed; no additional sorting is required to reproduce its results.
-
-The original dataset's damaged/undamaged labels cover a broader task and must not replace these reviewed labels.
+Repeated views and related crops are grouped before splitting. All generated variants inherit their source training group. Validation and test photographs remain real.

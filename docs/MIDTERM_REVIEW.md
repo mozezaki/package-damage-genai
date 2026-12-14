@@ -1,6 +1,6 @@
-# Package GenAI midterm review · 13 December 2026
+# Detecting visible package punctures with synthetic surface edits
 
-[Course guide](https://www.apartsin.com/teaching/guides/midterm-presentation.html) · [Presentation](../slides/Package_GenAI_Midterm_preview.pdf) · [Speaker notes](../slides/midterm_speaker_notes.md)
+[Presentation](../slides/Package_GenAI_Midterm_preview.pdf) | [Repository overview](../README.md)
 
 All three training conditions produced identical decisions on 43 real validation images. The targeted edits did not improve detection in this run.
 
@@ -25,7 +25,7 @@ verified first-of-its-kind contribution.
 Success criteria for the final experiment: compare balanced accuracy, puncture
 recall, negative false-positive rate, precision, F1 and average precision on the
 same real evaluation images. Report changes and uncertainty even if augmentation
-does not help. No synthetic-data benefit has been measured so far.
+does not help. The initial comparison found no gain at the fixed threshold.
 
 ## Three-paper comparison
 
@@ -100,7 +100,7 @@ The first two validation records are correct. The baseline scored source_1995 at
 
 There was one false alarm in 14 graphics-tagged images and one miss in 29 others. These observations do not establish causation. No images were removed based on prediction errors.
 
-## Internal completion schedule for December 2026
+## Proposed completion schedule for December 2026
 
 | Task | Owner | Due | Output | Risk | Fallback |
 |---|---|---|---|---|---|
@@ -109,18 +109,3 @@ There was one false alarm in 14 graphics-tagged images and one miss in 29 others
 | Review errors and freeze evaluation | Daniel | 20 Dec | Metrics and decision rule | Sparse subgroups | Give counts and avoid subgroup claims |
 | Evaluate frozen method once on reserved photos | Daniel | 22 Dec | Test results and uncertainty | Leakage discovered | Defer test claims |
 | Prepare final presentation and submit repository | Daniel | 24 Dec | Slides, code, reproducible outputs | Environment issues | Include saved predictions and demonstration |
-
-## Ten-item evidence map
-
-| Course item | Slides |
-|---|---|
-| Refined task and changes | 1–3 |
-| Three scientific papers compared | 4–5 and full table above |
-| Main dataset | 6–7 |
-| EDA and implications | 6–7, 13 |
-| Baseline and configuration | 8–10 |
-| Initial metrics and graphs | 10, 13–14 |
-| Error categories and mitigations | 11, 13 and error table above |
-| Trained model and fine-tuning plan | 9, 14–16 |
-| Examples of data, inputs, outputs and errors | 8, 11–13 |
-| Completion plan with dates and owner | 15 |

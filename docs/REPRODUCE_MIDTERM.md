@@ -1,6 +1,10 @@
-# Reproduce the current main baseline
+# Reproducing the midterm results
 
-From the repository root, with dependencies installed and the original BoxCondition v1 image export available:
+The [per-image validation scores](../reports/main_dataset/flux_comparison/predictions.csv) and [metrics](../reports/main_dataset/flux_comparison/results.json) are available without the image collection. To fit the models, obtain the [original export](DATA_SOURCES.md) and preserve the source folder names. Install compatible PyTorch and torchvision packages and run `python -m pip install -r requirements.txt`. The first run may download ImageNet weights.
+
+## Real-only classifier
+
+Run from the repository root and substitute the export directory for the placeholder.
 
 ```powershell
 python scripts/run_main_baseline.py --manifest reports/main_dataset/v1/manifest.csv --dataset PATH_TO_BOXCONDITION_V1 --output outputs/main_dataset/baseline_reproduction
@@ -18,60 +22,10 @@ From the repository root with the original local batch, run the following comman
 $env:BOX_DATA = 'PATH_TO_BOXCONDITION_V1'
 python scripts/audit_flux_review.py outputs/flux_main_200_v1/review_resolved_2026-12-10.csv
 python scripts/compare_flux.py $env:BOX_DATA
-python scripts/build_midterm.py
-python scripts/render_midterm_preview.py
 ```
 
-The comparison requires the exact approved images, final review CSV and generation plan in the local output folder. The deck also uses local pilot artifacts. A fresh clone alone cannot reconstruct manual decisions or exact generated files. Saved predictions and summary metrics allow independent inspection without running generation.
+The matched run needs the exact local FLUX plan, original generated PNGs and resolved human review CSV. The audit checks hashes and outputs the review directory used by the comparison script. A newly generated batch needs its own review. The original files and checkpoints are excluded from Git.
 
-## Historical pilot workflow
+## Historical pilot
 
-# Reproduce the measured midterm results
-
-Obtain the BoxCondition v1 folder export separately and place it under
-`data/raw/boxcondition_v1/`, preserving its train/valid/test subfolders. The
-published reviewed manifest refers to those files by relative path and SHA256.
-Its labels are the revised puncture task; never substitute original class labels.
-All 139 reviewed files were verified against the original export on 4 December.
-
-Install GPU-compatible torch/torchvision separately, then `pip install -r requirements.txt`.
-The actual model-run versions are recorded in `reports/midterm/finetuned_metrics.json`.
-The following commands run from the repository root:
-
-```powershell
-python scripts/run_pilot_baseline.py --manifest reports/midterm/reviewed_manifest.csv --output outputs/pilot_baseline/run_01
-python scripts/train_midterm_alternative.py
-python scripts/demo_pilot.py --id 79
-```
-
-The first command verifies source hashes, trains three fold-specific logistic
-regressions and writes predictions. It computes deterministic group folds with
-seed 42 from the reviewed manifest order; the published `fold` column records
-the reference assignment. The second uses these exact folds and runs eight
-epochs per fold, updating only the final block/head. Both use real images only.
-The third loads a locally saved fine-tuned checkpoint on CPU without downloading
-weights. Checkpoints are deliberately not committed. Hardware/library differences
-can affect exact numeric reproducibility; compare configurations and predictions.
-
-For slide generation, run `python -m pip install -r requirements-presentation.txt`. `scripts/build_midterm.py` uses measured JSONs
-and local sample/generation images; those images must be restored from the source
-dataset and generation recipes first. The committed PPT/PDF and speaker notes
-can be viewed without regenerating them. The portable PDF renderer is not a
-PowerPoint-native export. Python-pptx 1.0.2 was used to build the deck.
-
-For the source audit, after running the baseline, run:
-
-```powershell
-python scripts/midterm_audit.py --dataset data/raw/boxcondition_v1
-```
-
-For generation, run `python -m pip install -r requirements-generation.txt`.
-The generator also requires a locally cached SDXL inpainting snapshot. Exact generation
-versions/revision and portable source recipes are in the generation reports.
-Generator quality is reviewed manually; a successful process exit does not
-approve a synthetic image. All synthesis derivatives inherit their source group.
-
-No untouched final test set, final synthetic comparison, external review-bot
-submission or personal rehearsal is implied by these reproducibility instructions.
-
-The fine-tuning runner accepts `--predictions PATH` for a different baseline output. The audit accepts `--manifest PATH` and `--predictions PATH`; defaults use the published reviewed manifest and the baseline output above. Run commands from the repository root so relative image paths resolve.
+Slide 16 summarizes an earlier experiment on 82 photos using grouped cross-validation. [Pilot predictions](../reports/midterm/baseline_predictions.csv), [fine-tuning predictions](../reports/midterm/finetuned_predictions.csv) and [the pilot comparison](../reports/midterm/comparison.json) document this separate protocol.

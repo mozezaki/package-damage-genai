@@ -11,18 +11,10 @@ The export metadata identifies version 20 April 2025 and export 30 November 2026
 - [Publisher README](../reports/midterm/source_dataset_readme.txt)
 - [Export README](../reports/midterm/source_export_readme.txt)
 - [Measured source and pilot audit](../reports/midterm/data_audit.json)
-- [Reviewed labels, source-relative paths and checksums](../reports/midterm/reviewed_manifest.csv)
+- [Main dataset labels, relative paths and checksums](../reports/main_dataset/v1/manifest.csv)
 
-All 139 reviewed pilot images match the original export by hash. Of these, 82 were retained: 53 positives and 29 negatives, organized into 66 conservative groups. The 33 uncertain cases and 24 additional ambiguous cases are held. Original train/valid/test names record provenance; the revised task uses three grouped development folds.
+The original export uses broad damage labels. We retained 219 photographs after [task-specific screening](MAIN_DATASET_V1.md). The split column in the main manifest controls training, validation and testing. Folder names describe the original export only. All retained pilot photographs and their identified relatives belong to training.
 
-These data have already been used for development. An untouched final test set has not yet been established.
+Human labels were supplemented by AI-assisted contact-sheet screening for ambiguity and related images. The review did not establish independent expert agreement. Manual review of generated edits checked plausibility and preservation of the original label.
 
-## Scientific references and course requirements
-
-The [midterm report](MIDTERM_REVIEW.md) contains the reviewed three-paper comparison (Kim & Lee 2024, Parcel3D 2023 and DefectFill 2025), full primary-source links, and the interpretation for this project. These are related work, not additional training datasets.
-
-- [Midterm presentation requirements](https://www.apartsin.com/teaching/guides/midterm-presentation.html)
-- [Project requirements](https://www.apartsin.com/teaching/guides/project-requirements.html)
-- [Assessment criteria](https://www.apartsin.com/teaching/guides/project-assessment-criteria.html)
-- [Synthetic data guide](https://www.apartsin.com/teaching/guides/synthetic-data-generation.html)
-- [EDA guide](https://www.apartsin.com/teaching/guides/eda-for-synthetic-datasets.html)
+The [midterm report](MIDTERM_REVIEW.md) compares the three scientific studies that informed the method.

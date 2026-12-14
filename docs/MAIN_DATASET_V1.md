@@ -5,8 +5,7 @@
 The first main task-specific dataset is prepared: **219 accepted photographs**,
 107 positive and 112 negative, with fixed training, validation and reserved test
 assignments. This is a small course-project dataset, not a deployment benchmark.
-The earlier 300-image figure was a planning target, not an acceptance requirement.
-We retained clear labels instead of filling that target with questionable data.
+
 
 The authoritative [manifest](../reports/main_dataset/v1/manifest.csv) records
 export-relative source paths, exact hashes, human labels, original review batch,
@@ -117,9 +116,7 @@ changed. It is not evidence of synthetic-data benefit or final generalization.
 
 The graphics-present validation subgroup has 14 images and one false alarm; the
 graphics-absent subgroup has 29 and one miss. These small counts do not establish
-that graphics are the dominant failure mode. A good real-only baseline makes the
-remaining targeted-augmentation hypothesis harder to demonstrate; report no gain
-honestly if the controlled experiment does not improve results.
+that graphics are the dominant failure mode. The comparison below evaluates whether targeted edits change these errors.
 
 ## Reproduce and next work
 
