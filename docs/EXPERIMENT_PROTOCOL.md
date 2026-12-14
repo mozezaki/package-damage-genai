@@ -1,3 +1,9 @@
+# Current midterm comparison
+
+On 13 December we compared 32 accepted generic edits and 32 targeted edits from the same 25 training photos, in separate runs. The real-only and two augmented models each got 41/43 correct with the same errors. Average precision was 0.9690, 0.9645 and 0.9625 respectively. The 43 test images remain reserved. [Comparison results](../reports/main_dataset/flux_comparison/results.json).
+
+The broader design below is a proposal for follow-up work. The midterm used a fixed split and frozen features without conventional augmentation.
+
 # Experimental protocol - revised 2 December 2026
 
 ## Planned controlled experiment

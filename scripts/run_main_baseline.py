@@ -17,6 +17,30 @@ from run_pilot_baseline import metrics
 from prepare_main_dataset import write_csv
 
 
+def extract(rows,dataset):
+    device='cuda' if torch.cuda.is_available() else 'cpu'
+    model=resnet18(weights=ResNet18_Weights.DEFAULT);model.fc=torch.nn.Identity();model.eval().to(device)
+    mean=torch.tensor([.485,.456,.406])[:,None,None];std=torch.tensor([.229,.224,.225])[:,None,None]
+    features=[]
+    with torch.inference_mode():
+        for start in range(0,len(rows),16):
+            batch=[]
+            for r in rows[start:start+16]:
+                p=dataset/r['path'];assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
+                with Image.open(p) as im:
+                    im=ImageOps.exif_transpose(im).convert('RGB');side=max(im.size)
+                    im=ImageOps.pad(im,(side,side),color=(127,127,127)).resize((224,224),Image.Resampling.BILINEAR)
+                    x=torch.from_numpy(np.asarray(im,dtype=np.float32).copy()).permute(2,0,1)/255
+                    batch.append((x-mean)/std)
+            features.append(model(torch.stack(batch).to(device)).cpu().numpy())
+    return np.concatenate(features),device
+
+
+def fit_classifier(x,y):
+    clf=make_pipeline(StandardScaler(),LogisticRegression(C=1,class_weight='balanced',max_iter=2000,random_state=42))
+    return clf.fit(x,y)
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--manifest',type=Path,required=True)
@@ -32,25 +56,11 @@ def main():
     assert all(r['decision']=='keep' for r in rows)
     group_sets={s:{r['physical_group'] for r in all_rows if r['split']==s} for s in ['train','validation','test']}
     assert not group_sets['train']&group_sets['validation'] and not group_sets['train']&group_sets['test'] and not group_sets['validation']&group_sets['test']
-    device='cuda' if torch.cuda.is_available() else 'cpu'
-    model=resnet18(weights=ResNet18_Weights.DEFAULT);model.fc=torch.nn.Identity();model.eval().to(device)
-    mean=torch.tensor([.485,.456,.406])[:,None,None];std=torch.tensor([.229,.224,.225])[:,None,None]
-    features=[]
-    with torch.inference_mode():
-        for start in range(0,len(rows),16):
-            batch=[]
-            for r in rows[start:start+16]:
-                p=args.dataset/r['path'];assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
-                with Image.open(p) as im:
-                    im=ImageOps.exif_transpose(im).convert('RGB');side=max(im.size)
-                    im=ImageOps.pad(im,(side,side),color=(127,127,127)).resize((224,224),Image.Resampling.BILINEAR)
-                    x=torch.from_numpy(np.asarray(im,dtype=np.float32).copy()).permute(2,0,1)/255
-                    batch.append((x-mean)/std)
-            features.append(model(torch.stack(batch).to(device)).cpu().numpy())
-    x=np.concatenate(features);y=np.array([int(r['label']) for r in rows])
+    x,device=extract(rows,args.dataset)
+    y=np.array([int(r['label']) for r in rows])
     train=np.array([r['split']=='train' for r in rows]);val=~train
-    clf=make_pipeline(StandardScaler(),LogisticRegression(C=1,class_weight='balanced',max_iter=2000,random_state=42))
-    clf.fit(x[train],y[train]);scores=clf.predict_proba(x[val])[:,1];prediction=(scores>=.5).astype(int)
+    clf=fit_classifier(x[train],y[train])
+    scores=clf.predict_proba(x[val])[:,1];prediction=(scores>=.5).astype(int)
     vr=[r for r in rows if r['split']=='validation']
     records=[dict(id=r['id'],sha256=r['sha256'],physical_group=r['physical_group'],label=r['label'],
         prediction=int(prediction[i]),probability_punctured=float(scores[i]),graphics=r['graphics'],tape=r['tape'],marks=r['marks']) for i,r in enumerate(vr)]

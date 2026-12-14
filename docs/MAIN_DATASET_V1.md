@@ -136,8 +136,4 @@ The original reviewed input and local review answers are needed to rebuild the
 manifest with `build_main_dataset.py`; frozen public manifests can be used directly
 for classifier reproduction. Scripts refuse to overwrite existing run/version folders.
 
-Next: keep these splits fixed, generate matched generic/targeted edits from
-training sources only, review both labels, and compare on the same validation
-images under equal budgets. Reserve test evaluation for the final fixed method.
-The presentation now covers main v1 and clearly labels the old pilot as historical.
-This report is the current data/result reference.
+On 13 December we compared 32 accepted generic edits and 32 targeted edits from the same 25 training photos, in separate runs. The real-only and two augmented models each got 41/43 correct with the same errors. Average precision was 0.9690, 0.9645 and 0.9625 respectively. The 43 test images remain reserved. [Comparison results](../reports/main_dataset/flux_comparison/results.json).

@@ -47,7 +47,7 @@ def main():
             elif s.has_text_frame:textbox(s.text_frame,x,y,w,h)
         im.save(out/f'slide_{no:02d}.png');pages.append(im)
     pages[0].save(root/'slides/Package_GenAI_Midterm_preview.pdf',save_all=True,append_images=pages[1:],resolution=110)
-    thumbs=Image.new('RGB',(1280,4*180),'#dbe2e9')
+    thumbs=Image.new('RGB',(1280,((len(pages)+3)//4)*180),'#dbe2e9')
     for i,page in enumerate(pages):thumbs.paste(page.resize((320,180)),(i%4*320,i//4*180))
     thumbs.save(out/'montage.jpg')
     (out/'layout_check.txt').write_text('\n'.join(issues) or 'No preview text overflows detected.')

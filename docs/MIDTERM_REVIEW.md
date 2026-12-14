@@ -1,8 +1,8 @@
-# Midterm evidence and completion plan â€” 4 December 2026
+# Package GenAI midterm review · 13 December 2026
 
-Authority: https://www.apartsin.com/teaching/guides/midterm-presentation.html
-This replaces our informal six-box readiness summary. It is an evidence map,
-not a guarantee of a grade or proof of the presenter's understanding.
+[Course guide](https://www.apartsin.com/teaching/guides/midterm-presentation.html) · [Presentation](../slides/Package_GenAI_Midterm_preview.pdf) · [Speaker notes](../slides/midterm_speaker_notes.md)
+
+All three training conditions produced identical decisions on 43 real validation images. The targeted edits did not improve detection in this run.
 
 ## Refined definition
 
@@ -33,7 +33,7 @@ does not help. No synthetic-data benefit has been measured so far.
 |---|---|---|---|---|
 | Kim & Lee, **YOLO-Based Damage Detection with StyleGAN3 Data Augmentation for Parcel Information-Recognition System** (2024) | Parcel appearance/status classification followed by YOLOv5m damage-type detection; StyleGAN3 + ADA augmentation | Simulated conveyor environment; 10,987 original status images + 2,776 generated damaged images; real-only validation | mAP 0.94 without the preceding appearance/status stages versus 0.98 with them; generation FID 58.50 | Private data and narrow environment. Establishes that parcel GAN augmentation is not new. Reuse real-only evaluation and report error types; our binary puncture task and targeted distractor comparison differ. |
 | Naumann et al., **Parcel3D: Shape Reconstruction From Single RGB Images for Applications in Transportation Logistics** (CVPR Workshops 2023) | CubeRefine R-CNN combines cuboid estimation and mesh refinement; simulated physical deformation with randomized textures, logos and labels | Over 13,000 synthetic scenes from 66 asset groups; real cuboid parcel data | Box/Mesh AP, Chamfer distance, normal consistency. CubeRefine Mesh AP50: 70.7 on synthetic damaged parcels; 32.3 on real intact parcels (different subsets, not a matched effect) | Real quantitative evaluation lacked damaged-parcel annotations. It already adds logos: that alone is not our novelty. Reuse asset-group separation; avoid a costly 3D pipeline and assess real photographs. |
-| Song et al., **DefectFill: Realistic Defect Generation with Inpainting Diffusion Model for Visual Inspection** (CVPR 2025) | SD2 inpainting with LoRA, defect/object/attention losses and low-fidelity filtering | MVTec AD; one-third of defect image-mask pairs for learning; 10 objects quantified; VisA qualitative examples | KID, IC-LPIPS, classification accuracy and localization AUROC/AP/F1/PRO. Bottle localization AP 0.96 versus reproduced AnomalyDiffusion 0.91 | Needs reference defects and masks; weaker on global structural changes. Motivates explicit masks and output rejection. Our off-the-shelf SDXL is not DefectFill; preserving real damage avoids claiming its capabilities. |
+| Song et al., **DefectFill: Realistic Defect Generation with Inpainting Diffusion Model for Visual Inspection** (CVPR 2025) | SD2 inpainting with LoRA, defect/object/attention losses and low-fidelity filtering | MVTec AD; one-third of defect image-mask pairs for learning; 10 objects quantified; VisA qualitative examples | KID, IC-LPIPS, classification accuracy and localization AUROC/AP/F1/PRO. Bottle localization AP 0.96 versus reproduced AnomalyDiffusion 0.91 | Needs reference defects and masks; weaker on global structural changes. Motivates explicit masks and output rejection. We used SDXL for early trials and FLUX for the reviewed batch. Both require manual inspection. |
 
 Primary sources, consulted 4 December 2026:
 
@@ -47,119 +47,80 @@ https://www.amazon.science/latest-news/the-surprisingly-subtle-challenge-of-auto
 This motivates the question; it does not prove our classifier's errors are
 caused by graphics. Cross-paper metrics are not directly comparable to our accuracy.
 
-## Dataset, EDA and provenance
 
-Source: BoxCondition v1, publisher account `ttttt`, via Roboflow:
-https://universe.roboflow.com/ttttt-xe3am/boxcondition-sfato/dataset/1
-Local export README identifies version 20 April 2025 and export 30 November 2026,
-and declares CC BY 4.0. This is publisher metadata, not verification of upstream
-ownership of every web/stock photograph. Some images contain watermarks. Keep
-raw data local; retain publisher attribution and disclose this limitation.
+## Real data and exploratory analysis
 
-The local original export contains 3,972 files, 3,970 exact unique hashes, with
-broad damaged/undamaged labels. These labels are not valid unchanged for punctures.
-Daniel selected and sorted 139 images; all 139 match original export bytes.
-All are 640x640, all decode successfully, and none are exact duplicates within
-the pilot. Thirty-three uncertain labels are intentionally missing, not guessed.
-An additional 24 ambiguous/opened/multi-box examples are held aside. The retained
-82 images comprise 29 negatives and 53 positives in 66 conservative source groups.
+BoxCondition v1 from ttttt on Roboflow supplied the images. The export declares CC BY 4.0. Upstream ownership remains unverified. [Data provenance](DATA_SOURCES.md) and [label rules](LABELING_GUIDE.md) document the scope. We reviewed 419 images, held 117 uncertain cases and excluded 83 more during screening. All 219 retained photos decode at 640 × 640, have a binary label and have distinct file hashes.
 
-Interpretation: positives are 64.6% of retained images, so accuracy alone can be
-misleading. Use class weighting and balanced accuracy. Rotated/alternate views
-require grouped splits. Four rotation/mirror pHash candidate pairs (distance <=8)
-are kept within the same group, with zero candidate pairs across evaluation folds.
-Manual grouping also joins known scene/box families. These checks do not prove
-that every physical box identity is known. All examples have already been used
-for development; no untouched final test set exists yet.
+| Split | No puncture | Puncture | Images | Related-image groups |
+|---|---:|---:|---:|---:|
+| Training | 56 | 77 | 133 | 82 |
+| Validation | 28 | 15 | 43 | 43 |
+| Reserved test | 28 | 15 | 43 | 38 |
 
-Each of three folds serves once as evaluation, with 28/27/27 images; respective
-negative/positive counts are 10/18, 9/18, and 10/17. The other two folds train the
-model. Original export split names are recorded for provenance but are not used
-as the new task's split. Nothing outside these 82 images trained the classifier.
-Portable reviewed labels, paths, checksums and fixed folds are published in
-`reports/midterm/`; source files must be obtained separately.
+The training imbalance motivated class weights and balanced accuracy. We kept likely relatives together using filename, similarity and visual evidence. All retained pilot images stayed in training. No recorded group spans splits, but similarity can merge unrelated boxes or miss relatives. Of 144 images with surface annotations, 57 have graphics, 102 tape and 8 marks. The other 75 lack these tags. Unknown tags cannot serve as negatives. See the [data audit](MAIN_DATASET_V1.md).
 
-## Baselines and initial alternative
+## Generation and manual review
 
-1. Majority-class reference: predicts the training-fold majority; 64.6% accuracy,
-   50.0% balanced accuracy, and all negatives falsely flagged.
-2. Frozen ImageNet ResNet18 -> 512 features -> training-fold StandardScaler ->
-   balanced logistic regression, C=1, max_iter=2000, threshold 0.5.
-3. ImageNet ResNet18 with last block/head fine-tuned: 8 fixed epochs, AdamW,
-   lr=1e-4, weight decay=1e-4, batch 16, class-weighted cross entropy, frozen batch
-   normalization statistics, horizontal flip and mild brightness augmentation.
+Earlier SDXL runs produced missing holes, halos and implausible edits. We changed the task to editing the surface around existing real damage. FLUX.2 klein 4B used 4 steps, guidance 1.0 and 1024-square output. Each of 50 training photos (25 per class) yielded two pairs sharing the source and random seed within each pair. Manual review screened for realistic visible edits and preserved damage. Full-image editing can change other details.
 
-Both learned approaches use the same images/folds and pad-to-square, 224x224
-resize, ImageNet normalization. The original images are square, so no extra pad
-is needed for this dataset. No validation-based checkpoint selection was used.
-The comparison changes model adaptation and augmentation together, so it cannot
-isolate which change caused any difference. Scores are uncalibrated.
+| Edit | Accepted | Rejected | Acceptance |
+|---|---:|---:|---:|
+| Generic wear | 39 | 61 | 39% |
+| Printed graphics | 35 | 5 | 87.5% |
+| Tape | 29 | 11 | 72.5% |
+| Straps | 6 | 14 | 30% |
 
-| Model | Accuracy | Balanced accuracy | Precision | Puncture recall | F1 | FP / FN |
-|---|---:|---:|---:|---:|---:|---:|
-| Majority | 64.6% | 50.0% | 64.6% | 100.0% | 78.5% | 29 / 0 |
-| Frozen features + logistic regression | 78.0% | 72.1% | 77.8% | 92.5% | 84.5% | 14 / 4 |
-| Last-block fine-tuning | 79.3% | 75.4% | 81.0% | 88.7% | 84.7% | 11 / 6 |
+Of 109 accepted edits, 45 lacked an accepted partner. The comparison retained 32 complete pairs from 25 original photos. Each arm added 23 negative and 9 positive examples. Selection favors easier edits, especially negatives. Some generic edits barely changed the surface and some straps wrapped incorrectly. Rejection reasons were incomplete, so category totals count all failures regardless of cause. Before scaling up, try more visible generic surface changes and check strap continuity.
 
-Fine-tuning gains one correct image overall. It reduces false alarms by three
-and increases missed punctures by two. This is a modest development tradeoff,
-not convincing evidence of superiority. One small collection and one training
-seed per fold do not support deployment or broad generalization claims.
+## Initial comparison on real validation images
 
-## Error analysis
+Use the complete RGB frame, resize to 224 × 224 and normalize by ImageNet statistics. Extract 512 frozen ResNet18 features, fit a fresh training-only StandardScaler and train balanced logistic regression for each condition (C = 1, seed 42, maximum 2,000 iterations, threshold 0.5). Same validation rows for all conditions. No test photographs entered feature extraction.
 
-The baseline's 18 errors were inspected. The following mutually exclusive
-primary categories describe visible context; causes are hypotheses, not proven
-attention mechanisms. IDs refer to the frozen reviewed manifest.
+| Training | Images | Accuracy | Balanced accuracy | Puncture recall | Average precision |
+|---|---:|---:|---:|---:|---:|
+| Real only | 133 | 95.35% | 94.88% | 93.33% | 0.9690 |
+| Real + generic | 165 | 95.35% | 94.88% | 93.33% | 0.9645 |
+| Real + targeted | 165 | 95.35% | 94.88% | 93.33% | 0.9625 |
 
-| Error category | IDs / frequency | Suspected mechanism | User impact / next check |
-|---|---|---|---|
-| FP: crushed/deformed without a clear through-hole | 0,1,4,9,21,31,33,38 / 8 | Broad damage appearance may dominate the narrow target | Unneeded inspection; retain clearly labeled crushed negatives |
-| FP: taped/creased surfaces | 3,5,28,32 / 4 | Edges or dark seams may resemble tears | Unneeded inspection; match surface distractions across both labels |
-| FP: small box in cluttered scene | 6 / 1 | Resizing reduces object detail; background may matter | Unneeded inspection; compare a controlled object crop |
-| FP: graphic/stock-image appearance | 13 / 1 | Appearance/source cues may matter | Inspect matched printed/unprinted controls; cannot infer causation from one image |
-| FN: printed or taped damage | 65,87 / 2 | Target may blend with surface context | Missed defect; protect real damage while varying adjacent appearance |
-| FN: corner or side tear | 69,79 / 2 | Localization, edge placement or low-resolution features may matter | Missed defect; preserve whole-image view and compare higher resolution |
+Each model had 27 true negatives, 14 true positives, one false alarm and one miss. Puncture precision and F1 both reached 93.33%. Average precision measures ranking over thresholds and fell slightly with augmentation. With only 15 positives, a single changed prediction moves recall by 6.7 percentage points. A single split and selected pairs cannot establish equivalence or a general effect.
 
-The fine-tuned model's per-image predictions and confusion matrix are retained,
-including regressions. The error categories above are explicitly for the frozen
-baseline, not silently reused as a count of fine-tuned errors.
+![Validation recall](../reports/midterm/validation_recall.png)
 
-## Generation evidence
+[Measured results](../reports/main_dataset/flux_comparison/results.json) · [Individual predictions](../reports/main_dataset/flux_comparison/predictions.csv) · [Comparison script](../scripts/compare_flux.py)
 
-Four traced batches contain 18 candidates: five label-valid intact controls,
-nine rejections, two hole prototypes and two preserved-damage graphic variants
-that passed provisional visual review. None trained either reported classifier.
-Failures include no hole, miniature-box geometry, halos and altered lettering.
-The later strategy generates surface designs while preserving real punctures.
-All reviewed batches record prompts, seed, model revision, masks, output hashes,
-software versions and acceptance reasons. Outside-mask pixels and protected
-damage are checked exactly relative to the resized source. The two visually
-accepted graphic variants are not two independent boxes.
+## All validation errors and representative successes
 
-## Completion plan (internal targets, not official course deadlines)
+The first two validation records are correct. The baseline scored source_1995 at 0.913 for a puncture and source_3887 at 0.0004 for a negative. Slides 8 and 11 show photos and both failures. Scores are uncalibrated.
 
-| Task | Owner | Target date | Expected output | Risk | Fallback |
+| Failure | Frequency and evidence | Possible explanation | Operator impact | Experiment to try |
+|---|---|---|---|---|
+| Missed tear, source_1999 | 1/15 positives, baseline score 0.124 | Tape and clutter may obscure local detail after resizing | Visible damage passes inspection | Compare local crops with the full frame |
+| False alarm, source_0559 | 1/28 negatives, baseline score 0.940 | Print and a folded corner may resemble a hole | Unnecessary inspection | Include more intact printed boxes and track false alarms |
+
+There was one false alarm in 14 graphics-tagged images and one miss in 29 others. These observations do not establish causation. No images were removed based on prediction errors.
+
+## Internal completion schedule for December 2026
+
+| Task | Owner | Due | Output | Risk | Fallback |
 |---|---|---|---|---|---|
-| Expand source/group/attribute audit and reserve untouched real test data | Daniel | 7 Dec 2026 | Locked manifest and provenance notes | Too few independent designs | Report grouped development CV only; no unseen-design claim |
-| Generate matched generic/targeted edits on both labels | Daniel | 9 Dec 2026 | 20â€“30 reviewed candidates per method, logs | Artifacts or poor acceptance | Preserve real damage and restrict edit types; report negative feasibility results |
-| Compare real-only/generic/targeted under matched budgets | Daniel | 12 Dec 2026 | Same-fold metrics, seeds, error tables | Small or unstable changes | Report uncertainty and no-benefit result honestly |
-| Freeze decisions and evaluate untouched real images | Daniel | 15 Dec 2026 | Final test report if a valid test set exists | Group leakage or insufficient test data | Defer claims; keep evaluation explicitly exploratory |
-| Prepare final presentation and repository submission | Daniel | 18 Dec 2026 | Aligned PPT, code, figures and reproducibility notes | Date or scope changes | Update these internal targets once the official final date is known |
+| Audit group links and edit balance | Daniel | 15 Dec | Source audit | Unclear box identity | Keep suspected relatives together |
+| Repeat matched fine-tuning across seeds | Daniel | 18 Dec | Comparison table | Unstable training | Retain frozen features with fitted classifier |
+| Review errors and freeze evaluation | Daniel | 20 Dec | Metrics and decision rule | Sparse subgroups | Give counts and avoid subgroup claims |
+| Evaluate frozen method once on reserved photos | Daniel | 22 Dec | Test results and uncertainty | Leakage discovered | Defer test claims |
+| Prepare final presentation and submit repository | Daniel | 24 Dec | Slides, code, reproducible outputs | Environment issues | Include saved predictions and demonstration |
 
-## Official midterm submission checklist
+## Ten-item evidence map
 
-- [x] Refined definition and proposal changes â€” this report, slides 2â€“3.
-- [x] Three scientific papers in a comparison table â€” above, slides 4â€“5.
-- [x] Main task-specific dataset prepared - v1 has 219 accepted images and locked 133/43/43 train/validation/test splits. See MAIN_DATASET_STATUS.md.
-- [x] EDA performed and interpreted â€” audit figures and interpretation above.
-- [x] Credible baseline implemented/evaluated â€” runnable baseline and predictions.
-- [x] Measurable initial results in tables and charts â€” metrics and comparison figures.
-- [x] Errors grouped with likely causes, frequency and possible remedies â€” table above.
-- [x] Trained/fine-tuned model planned or under way â€” both logistic regression and last-block fine-tuning actually trained.
-- [x] Concrete data/input-output/error examples â€” PPT and saved example figures.
-- [x] Completion plan with owner, dates, scope, risk and fallback â€” above.
-
-The presentation is aligned with main dataset v1 as of 6 December. Numerical sections here remain a historical pilot record; use MAIN_DATASET_V1.md for current results. Oral defense still requires Daniel to understand
-and verify the material. Use `docs/MIDTERM_DEFENSE.md`; do not claim rehearsal
-or independent understanding has been completed by the assistant.
+| Course item | Slides |
+|---|---|
+| Refined task and changes | 1–3 |
+| Three scientific papers compared | 4–5 and full table above |
+| Main dataset | 6–7 |
+| EDA and implications | 6–7, 13 |
+| Baseline and configuration | 8–10 |
+| Initial metrics and graphs | 10, 13–14 |
+| Error categories and mitigations | 11, 13 and error table above |
+| Trained model and fine-tuning plan | 9, 14–16 |
+| Examples of data, inputs, outputs and errors | 8, 11–13 |
+| Completion plan with dates and owner | 15 |

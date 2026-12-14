@@ -1,0 +1,133 @@
+{
+  "device": "cuda",
+  "unique_sources": 25,
+  "validation": {
+    "real": {
+      "accuracy": 0.9534883720930233,
+      "balanced_accuracy": 0.9488095238095238,
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1": 0.9333333333333333,
+      "confusion_matrix": [
+        [
+          27,
+          1
+        ],
+        [
+          1,
+          14
+        ]
+      ],
+      "average_precision": 0.968998778998779,
+      "training_images": 133,
+      "errors": [
+        "source_1999",
+        "source_0559"
+      ]
+    },
+    "generic": {
+      "accuracy": 0.9534883720930233,
+      "balanced_accuracy": 0.9488095238095238,
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1": 0.9333333333333333,
+      "confusion_matrix": [
+        [
+          27,
+          1
+        ],
+        [
+          1,
+          14
+        ]
+      ],
+      "average_precision": 0.9644533244533244,
+      "training_images": 165,
+      "errors": [
+        "source_1999",
+        "source_0559"
+      ]
+    },
+    "targeted": {
+      "accuracy": 0.9534883720930233,
+      "balanced_accuracy": 0.9488095238095238,
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1": 0.9333333333333333,
+      "confusion_matrix": [
+        [
+          27,
+          1
+        ],
+        [
+          1,
+          14
+        ]
+      ],
+      "average_precision": 0.9624770398683442,
+      "training_images": 165,
+      "errors": [
+        "source_1999",
+        "source_0559"
+      ]
+    }
+  },
+  "review": {
+    "total": 200,
+    "review_sha256": "38de56d7ac73269ba9826c4e0a58cd4af4092f4c31f503f10df9b1b0f57d2f97",
+    "raw_decisions": {
+      "generic": {
+        "accept": 39,
+        "reject": 61
+      },
+      "targeted": {
+        "accept": 70,
+        "reject": 30
+      }
+    },
+    "effective_status": {
+      "generic": {
+        "accept": 39,
+        "reject": 61
+      },
+      "targeted": {
+        "accept": 70,
+        "reject": 30
+      }
+    },
+    "targeted_by_kind": {
+      "graphics": {
+        "accept": 35,
+        "reject": 5
+      },
+      "tape": {
+        "accept": 29,
+        "reject": 11
+      },
+      "straps": {
+        "reject": 14,
+        "accept": 6
+      }
+    },
+    "accepted_by_class": {
+      "generic": {
+        "0": 26,
+        "1": 13
+      },
+      "targeted": {
+        "0": 41,
+        "1": 29
+      }
+    },
+    "matched_pairs": 32,
+    "matched_pairs_by_class": {
+      "0": 23,
+      "1": 9
+    },
+    "holds": [],
+    "output_hashes_verified": 200,
+    "all_sources_in_train": true,
+    "training_performed": false
+  },
+  "reserved_test_evaluated": false
+}
