@@ -1,0 +1,78 @@
+split,id,model,truth,prediction,score,error,visual_observation_possible_cue,label_recheck
+validation,6ab4bfc1248bce2175d30d046c25ac004e32860982988be0818a600f39044ffc,real,1,0,0.4382972717285156,miss,Frayed lower edge under tape,False
+validation,ba22c615f1018e4756aa80589e125dd0ae4544eb0204a6b27e8708d05b8d46f1,real,1,0,0.41436558961868286,miss,Corner separates along seam,True
+validation,04e89d8886753708f4ba4d86412f7834d2829a8f147ff5663c92b262f65cca11,real,1,0,0.329285204410553,miss,Pale flap over pale contents,False
+validation,0ea09dcbd0a9d3c5a132d519286984ad8517d32a55d3cfb5abcb8e5dda307b18,real,1,0,0.43799737095832825,miss,Tear crosses black logo,False
+validation,6ce20ded66d771f1d981c9f9c6307f097165ea259e740bc58337cf849762261a,real,1,0,0.19071443378925323,miss,Dark gaps between straps,False
+validation,808ab388c5ebcf379ccea198ec65aca8950bf531141051e0e00d98f964dc51e8,real,0,1,0.5642262101173401,false alarm,Sticker and creases resemble opening,True
+validation,f08c057d406cd28925f05f617c8b5339b4d52baa8a9b7f3c15323ab00b8153f3,real,1,0,0.1270095407962799,miss,Corner tear under shipping label,False
+validation,090826c5c2c454f051a4ac59b6512da4a3f3173731bd7c4fbc8542c8b8672f72,real,1,0,0.030734194442629814,miss,Corner gap resembles dent shadow,True
+validation,23fd786e5b1abd46e3c073523401742305998db2c66fcc72bbe54eb523c64ab8,real,1,0,0.08861680328845978,miss,Opening partly outside left edge,False
+validation,f50a5db878b8bb57a853ef8f50d2ae39962c9bc90c1fba86b5cd86930f9762cc,real,1,0,0.438461571931839,miss,Fold near top seam conceals dark gap,False
+validation,5ffebc87197444844626392dbc5a10623eefc12dd50fa4d0dbbafd5cc76a560a,real,1,0,0.1675577014684677,miss,Thin side tear against black background,False
+validation,003ca839919aa49bb47d1070a85fb350e07e3c9a796fbd5a61e052242ec5b717,real,1,0,0.14481878280639648,miss,Small dark slit near bottom print,True
+validation,079364c0da2797082f048b00187d897d7ee68cb7174cd5d843b7d260e9dcdc22,real,1,0,0.26422762870788574,miss,Folded lid obscures opening,True
+validation,d8990aca7a0ba964336dbed62d4db7707b913e9bd5c56556eabc7ae9bfbd54b8,mixed,0,1,0.5641427040100098,false alarm,Low contrast and shadow below box,False
+validation,91ccd1082894d38eb33687658d2f0ceca25efa7eb97afb899728163d04ceba43,mixed,0,1,0.6741135120391846,false alarm,Dark crease crosses fragile tape,False
+validation,6ce20ded66d771f1d981c9f9c6307f097165ea259e740bc58337cf849762261a,mixed,1,0,0.19964006543159485,miss,Dark gaps between straps,False
+validation,0dd61640c9cb1c289848c6e20a672aa69cf11475c48a69efa735e59c7ca73d61,mixed,0,1,0.7145251035690308,false alarm,Tape creates dark vertical stripe,False
+validation,808ab388c5ebcf379ccea198ec65aca8950bf531141051e0e00d98f964dc51e8,mixed,0,1,0.7470167875289917,false alarm,Sticker and creases resemble opening,True
+validation,b0678197085ee331a7c08476d47ce0e8c814d402e8a4da744abb95d3626fc198,mixed,0,1,0.6314952373504639,false alarm,Worn panel has irregular dark patches,False
+validation,f08c057d406cd28925f05f617c8b5339b4d52baa8a9b7f3c15323ab00b8153f3,mixed,1,0,0.30775758624076843,miss,Corner tear under shipping label,False
+validation,090826c5c2c454f051a4ac59b6512da4a3f3173731bd7c4fbc8542c8b8672f72,mixed,1,0,0.06515844166278839,miss,Corner gap resembles dent shadow,True
+validation,23fd786e5b1abd46e3c073523401742305998db2c66fcc72bbe54eb523c64ab8,mixed,1,0,0.2556987404823303,miss,Opening partly outside left edge,False
+validation,5ffebc87197444844626392dbc5a10623eefc12dd50fa4d0dbbafd5cc76a560a,mixed,1,0,0.3317807912826538,miss,Thin side tear against black background,False
+validation,003ca839919aa49bb47d1070a85fb350e07e3c9a796fbd5a61e052242ec5b717,mixed,1,0,0.4139857590198517,miss,Small dark slit near bottom print,True
+validation,fda598cc64d22817199c6fee776088f23c9aba90afc5dde7390977cced3428b6,tune_42,1,0,0.16419298946857452,miss,Open side resembles loose flap,True
+validation,6ce20ded66d771f1d981c9f9c6307f097165ea259e740bc58337cf849762261a,tune_42,1,0,0.013464494608342648,miss,Dark gaps between straps,False
+validation,f08c057d406cd28925f05f617c8b5339b4d52baa8a9b7f3c15323ab00b8153f3,tune_42,1,0,0.4379660487174988,miss,Corner tear under shipping label,False
+validation,090826c5c2c454f051a4ac59b6512da4a3f3173731bd7c4fbc8542c8b8672f72,tune_42,1,0,0.008951633237302303,miss,Corner gap resembles dent shadow,True
+validation,06d093cb6e9302f94767bc88983193357d40b66c37f6e1bab227d28051a33e7a,tune_42,1,0,0.47597169876098633,miss,Top gap blends into crushed folds,True
+validation,9680a4f93289048ced24f634e88f0c84c9b645a4c8af7b1376c4698f902f097c,tune_42,1,0,0.3730304539203644,miss,Crushed side with black gap,True
+validation,23fd786e5b1abd46e3c073523401742305998db2c66fcc72bbe54eb523c64ab8,tune_42,1,0,0.1775987446308136,miss,Opening partly outside left edge,False
+validation,5ffebc87197444844626392dbc5a10623eefc12dd50fa4d0dbbafd5cc76a560a,tune_42,1,0,0.2566067576408386,miss,Thin side tear against black background,False
+validation,fda598cc64d22817199c6fee776088f23c9aba90afc5dde7390977cced3428b6,tune_43,1,0,0.2135981321334839,miss,Open side resembles loose flap,True
+validation,6ce20ded66d771f1d981c9f9c6307f097165ea259e740bc58337cf849762261a,tune_43,1,0,0.0248032808303833,miss,Dark gaps between straps,False
+validation,0dd61640c9cb1c289848c6e20a672aa69cf11475c48a69efa735e59c7ca73d61,tune_43,0,1,0.5729866623878479,false alarm,Tape creates dark vertical stripe,False
+validation,f08c057d406cd28925f05f617c8b5339b4d52baa8a9b7f3c15323ab00b8153f3,tune_43,1,0,0.144903302192688,miss,Corner tear under shipping label,False
+validation,090826c5c2c454f051a4ac59b6512da4a3f3173731bd7c4fbc8542c8b8672f72,tune_43,1,0,0.01039899606257677,miss,Corner gap resembles dent shadow,True
+validation,9680a4f93289048ced24f634e88f0c84c9b645a4c8af7b1376c4698f902f097c,tune_43,1,0,0.18132144212722778,miss,Crushed side with black gap,True
+validation,23fd786e5b1abd46e3c073523401742305998db2c66fcc72bbe54eb523c64ab8,tune_43,1,0,0.07744026929140091,miss,Opening partly outside left edge,False
+validation,5ffebc87197444844626392dbc5a10623eefc12dd50fa4d0dbbafd5cc76a560a,tune_43,1,0,0.14425036311149597,miss,Thin side tear against black background,False
+validation,079364c0da2797082f048b00187d897d7ee68cb7174cd5d843b7d260e9dcdc22,tune_43,1,0,0.27456381916999817,miss,Folded lid obscures opening,True
+validation,fda598cc64d22817199c6fee776088f23c9aba90afc5dde7390977cced3428b6,tune_44,1,0,0.1976916342973709,miss,Open side resembles loose flap,True
+validation,6ce20ded66d771f1d981c9f9c6307f097165ea259e740bc58337cf849762261a,tune_44,1,0,0.015894712880253792,miss,Dark gaps between straps,False
+validation,f08c057d406cd28925f05f617c8b5339b4d52baa8a9b7f3c15323ab00b8153f3,tune_44,1,0,0.07325951755046844,miss,Corner tear under shipping label,False
+validation,090826c5c2c454f051a4ac59b6512da4a3f3173731bd7c4fbc8542c8b8672f72,tune_44,1,0,0.003109497483819723,miss,Corner gap resembles dent shadow,True
+validation,9680a4f93289048ced24f634e88f0c84c9b645a4c8af7b1376c4698f902f097c,tune_44,1,0,0.16758890450000763,miss,Crushed side with black gap,True
+validation,23fd786e5b1abd46e3c073523401742305998db2c66fcc72bbe54eb523c64ab8,tune_44,1,0,0.08464019000530243,miss,Opening partly outside left edge,False
+validation,5ffebc87197444844626392dbc5a10623eefc12dd50fa4d0dbbafd5cc76a560a,tune_44,1,0,0.1420440375804901,miss,Thin side tear against black background,False
+validation,079364c0da2797082f048b00187d897d7ee68cb7174cd5d843b7d260e9dcdc22,tune_44,1,0,0.4755573868751526,miss,Folded lid obscures opening,True
+real test,f4ef2884e2f69bf9f68b8c5aa4668288d359f0d23cc31b321ba3e95a7474db5b,tune_42,1,0,0.13074909150600433,miss,Lifted lid and shadow at side,True
+real test,5d612c531f83344a6c2383d4308a3db1dec2b9b55d40a559a318533d0ce8c80f,tune_42,1,0,0.08289124816656113,miss,Raised panels obscure carton wall,True
+real test,9183dfa69f0da64cfa8d3ea190833e13e626a174e04c02913c189fef93bd8b7c,tune_42,1,0,0.0010868131648749113,miss,Multiple open folds beside red tape,True
+real test,c8893d7402acc86188e102514e65c7109ccc83c998beadd066d38b762c87397a,tune_42,0,1,0.9791138768196106,false alarm,Crease and tape form dark line,False
+real test,4f9a4c683cdf4ca8be8f32168a1334c6287af4113bf7c9c3ee4ba552257fac92,tune_42,1,0,0.07403996586799622,miss,Vertical corner tear among folds,False
+real test,5ad6e909b1b58329cfa91b665ac6cac4d477cadcee42bf5f5ba875c37135cfcf,tune_42,1,0,0.14785832166671753,miss,Lifted paper partly covers top hole,True
+real test,21e41b2361427af0e05d989ebaa933e17cc4a9b5e708c0665b6ec9abdfb682dd,tune_42,1,0,0.11235970258712769,miss,Torn corner crosses glossy tape,False
+real test,a70f811cb05fdecc3bebb9968cd47411a841f596916cbe9df20c707f14def722,tune_42,0,1,0.9952060580253601,false alarm,Crushed end has dark folds,True
+real test,54aa33daa2b2a5d35a07f941ad9534af85b8536d4ba418053d547fa0ab95bef2,tune_42,1,0,0.013494758866727352,miss,Opening at lower image boundary,False
+real test,7494a0911d9a775f9c14590dc361d87cff7f01a4d41332b3723e7f35b752705b,tune_42,1,0,0.04305282235145569,miss,Side opening behind strap,False
+real test,51a7aed23778647ca1dc7e7de6f21e85b1dfa297fa84b54076f05044bcf55128,tune_42,1,0,0.028207089751958847,miss,Compression and tape conceal gap,False
+real test,fe28fe3ab2813598b84af13f61e020218d559a1c8404ea4d58d265ee000b148f,tune_42,1,0,0.07105889916419983,miss,Small tear at tilted top edge,False
+parcel test,P031,parcel_42,1,0,0.4998471438884735,miss,Corner split near silhouette,
+parcel test,P041,parcel_42,0,1,0.8821319937705994,false alarm,Dark graphic on carton,
+parcel test,P042,parcel_42,1,0,0.19339025020599365,miss,Narrow low edge tear,
+parcel test,P044,parcel_42,0,1,0.9227287173271179,false alarm,Crushed label and folds,
+parcel test,P075,parcel_42,1,0,0.052410516887903214,miss,Tear crosses busy print,
+parcel test,P079,parcel_42,1,0,0.17190206050872803,miss,Split at far edge,
+parcel test,P099,parcel_42,1,0,0.0849502757191658,miss,Multicolor printed face,
+parcel test,P103,parcel_42,1,0,0.21077881753444672,miss,Split parallel to rim,
+parcel test,P125,parcel_42,1,0,0.2431049346923828,miss,Small slit amid fine print,
+parcel test,P130,parcel_42,1,0,0.15513235330581665,miss,Tear on narrow side,
+parcel test,P145,parcel_42,1,0,0.059270892292261124,miss,Dark face with low contrast,
+parcel test,P161,parcel_42,1,0,0.1665928214788437,miss,Small flap by label,
+parcel test,P162,parcel_42,0,1,0.6866453886032104,false alarm,Fold beside barcode,
+parcel test,P166,parcel_42,0,1,0.9278166890144348,false alarm,Black graphic at crease,
+parcel test,P194,parcel_42,0,1,0.74472576379776,false alarm,Dark printed edge,
+parcel test,P222,parcel_42,1,0,0.03772564232349396,miss,Opening near top outline,

@@ -1,33 +1,40 @@
-# Detecting punctures in cardboard packages
+# Visible punctures in cardboard parcels
 
-[Presentation (PDF)](slides/Package_GenAI_Midterm_preview.pdf) · [PowerPoint](slides/Package_GenAI_Midterm.pptx) · [Midterm report](docs/MIDTERM_REVIEW.md) · [Reproduction guide](docs/REPRODUCE_MIDTERM.md)
+**Does adding generated images to a fixed set of real training photos improve detection of visible holes on new real photos?** The experiment found a small, uncertain gain. A separate adaptation study improved detection on rendered boxes while increasing false alarms.
 
-Can training on synthetic graphics, tape and straps help a classifier distinguish real punctures from harmless surface features? We compared targeted edits with generic surface wear using the same training photographs and equal numbers of accepted edits.
+## Results on 184 real test photos
 
-## Validation results
+| SigLIP 2 training | Balanced accuracy | Holes caught / 94 | False alarms / 90 |
+|---|---:|---:|---:|
+| 300 real, frozen encoder | 88.16% | 78 | 6 |
+| 300 real + 300 FLUX, frozen encoder | 89.17% | 82 | 8 |
+| 600 real, frozen encoder | 89.24% | 79 | 5 |
+| 300 real + 300 FLUX, last block tuned | **93.57%** | **84** | **2** |
 
-All three models correctly classified **41 of 43 real validation photographs**. Each missed one tear and flagged one printed, folded carton. Targeted edits showed no improvement at the fixed decision threshold of 0.5.
+Frozen rows use seed 42. Tuned results averaged across seeds 42, 43 and 44 have identical counts. Balanced accuracy averages recall and specificity. The primary difference was **+1.02 percentage points** using unrounded scores (paired 95% interval −1.55 to +3.74). Adding images also increased optimization steps. The strongest model lacks a tuned real-only control, so the gain cannot be attributed to synthetic content alone.
 
-| Training set | Images | Accuracy | Balanced accuracy | Puncture recall | Average precision |
-|---|---:|---:|---:|---:|---:|
-| Real photographs | 133 | 95.35% | 94.88% | 93.33% | 0.9690 |
-| Real + generic wear | 165 | 95.35% | 94.88% | 93.33% | 0.9645 |
-| Real + targeted edits | 165 | 95.35% | 94.88% | 93.33% | 0.9625 |
+![Real test confusion matrices](reports/puncture_v2/TestErrors.png)
 
-The comparison uses a single validation split with 15 positives. The 43 reserved test photographs remain unevaluated. [Results](reports/main_dataset/flux_comparison/results.json) · [Predictions](reports/main_dataset/flux_comparison/predictions.csv)
+## Verify the published results
 
-## Experiment
+From the repository root, run the following with Python 3.11 or later. It reads saved scores locally. NumPy enables the optional confidence interval check.
 
-1. **Data.** We relabeled [BoxCondition v1](docs/DATA_SOURCES.md) for visible unintended holes and through-tears. The [219-image dataset](docs/MAIN_DATASET_V1.md) includes 107 positives and 112 negatives. Related images stay in the same split.
-2. **Generation.** FLUX.2 klein 4B produced 200 edits from 50 training photographs. Human review accepted 109 edits. Both versions passed in 32 pairs from 25 source photos, giving each augmented model 32 additional examples.
-3. **Classification.** Frozen ResNet18 features feed a class-weighted logistic regression model. We refit the classifier separately for each training set and evaluated all three on the same validation photos.
+```sh
+python scripts/puncture_v2/verify_results.py
+```
 
-![Acceptance by edit type](reports/midterm/flux_acceptance.png)
+The script checks the 2,130-image split, 17,864 decisions from 56 configurations, 112 metric rows and the follow-up across three seeds. It runs without a GPU or image downloads. [Reproduction instructions](docs/ReproduceFinal.md) explain the additional inputs for training. Original photos, generated image files, model weights and private review tools are excluded from the final release.
 
-## Research materials
+## Study design
 
-- [Label definitions](docs/LABELING_GUIDE.md) and [fixed split manifest](reports/main_dataset/v1/manifest.csv)
-- [Generation and review method](docs/FLUX_BATCH_200.md) and [human review audit](scripts/audit_flux_review.py)
-- [Real-only baseline](scripts/run_main_baseline.py) and [matched comparison](scripts/compare_flux.py)
+- **Task.** Classify a single RGB photo. A visible through-tear counts as a hole. Crushing alone is negative. [Data and review decisions](docs/Labeling.md)
+- **Data.** 1,238 real photos and 892 FLUX images generated from scratch. Grouped split of 1,488 training, 323 validation and 319 test images. [Cohort and validation](reports/puncture_v2/Validation.md)
+- **Methods.** ConvNeXt V2, DINOv2 and SigLIP 2 with learned binary heads, last-block fine-tuning, text-only and prototype comparisons. [Evaluation protocol](docs/FinalEvaluation.md)
+- **Evidence.** [Full test results](reports/puncture_v2/TestResults.md) · [Per-run metrics](reports/puncture_v2/test_metrics.csv) · [Error observations](reports/puncture_v2/ErrorAudit.csv)
+- **Exploratory transfer.** On 72 held-out Parcel3D pairs, adding 130 matched pairs reached 88.66% balanced accuracy versus 64.35% with 260 extra ordinary FLUX images. Real accuracy fell 0.72 points. Only positives were edited, so editing artifacts may contribute. [Transfer study](reports/puncture_v2/ParcelTransfer.md)
 
-The source photos, full generated batch and model weights are stored separately. The report includes prior work, both validation errors, study limitations and the completion plan.
+## Related work
+
+[Parcel3D](https://ieeexplore.ieee.org/document/10208450) studies shape reconstruction. [Kim and Lee](https://www.techscience.com/cmc/v80n1/57406/html) studied damage categories including holes with YOLO and StyleGAN3. This study tests training composition and transfer for binary puncture classification.
+
+The [midterm snapshot](https://github.com/mozezaki/package-damage-genai/tree/3c24c70f261ffecf5cebfffd9a2737a40e478f7c) documents the earlier scope. Its experiments are separate from the final results.

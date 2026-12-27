@@ -1,0 +1,8 @@
+# Install GPU-compatible torch and torchvision separately using the official selector.
+numpy
+Pillow
+ImageHash
+matplotlib
+scikit-learn
+joblib
+

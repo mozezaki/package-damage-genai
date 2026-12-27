@@ -1,8 +1,6 @@
-# Install GPU-compatible torch and torchvision separately using the official selector.
-numpy
-Pillow
-ImageHash
+torch==2.14.1
+transformers==5.25.0
+numpy==2.5.4
+Pillow==13.0.0
+ImageHash==4.3.2
 matplotlib
-scikit-learn
-joblib
-
