@@ -15,6 +15,28 @@ Frozen rows use seed 42. Tuned results averaged across seeds 42, 43 and 44 have 
 
 ![Real test confusion matrices](reports/puncture_v2/TestErrors.png)
 
+## Download and rebuild the dataset
+
+[Download FLUX-892.zip](https://github.com/mozezaki/package-damage-genai/releases/download/dataset-v1/FLUX-892.zip) · [Release notes and checksum](https://github.com/mozezaki/package-damage-genai/releases/tag/dataset-v1)
+
+The ZIP contains 444 punctured and 448 unpunctured synthetic images with labels and split assignments. Real photos may show shipping details, so download them directly from the original publishers.
+
+To rebuild all 2,130 images, clone this repository and put the FLUX ZIP and these three ZIP exports in an `archives` folder at the repository root. Keep all four zipped.
+
+| Source | Export format | Photos used |
+| --- | --- | ---: |
+| [Apizee DamagedPackages v10](https://universe.roboflow.com/apizedamagedboxes/apizee_damagedpackages/dataset/10) | COCO | 713 |
+| [BoxCondition v1](https://universe.roboflow.com/ttttt-xe3am/boxcondition-sfato/dataset/1) | Folder | 387 |
+| [Package V2 v4](https://universe.roboflow.com/abc-d9ezq/package-v2/dataset/4) | COCO | 138 |
+
+Run [assemble_dataset.py](scripts/puncture_v2/assemble_dataset.py) from the repository root with Python 3.11 or newer. Use a new output directory.
+
+```bash
+python scripts/puncture_v2/assemble_dataset.py archives dataset
+```
+
+The script matches images by SHA-256 and restores the original splits of 1,488 training, 323 validation and 319 test images. Re-encoded photos will fail the hash check. The separate Parcel3D experiment is excluded.
+
 ## Verify the published results
 
 From the repository root, run the following with Python 3.11 or later. It reads saved scores locally. NumPy enables the optional confidence interval check.
@@ -23,7 +45,7 @@ From the repository root, run the following with Python 3.11 or later. It reads 
 python scripts/puncture_v2/verify_results.py
 ```
 
-The script checks the 2,130-image split, 17,864 decisions from 56 configurations, 112 metric rows and the follow-up across three seeds. It runs without a GPU or image downloads. [Reproduction instructions](docs/ReproduceFinal.md) explain the additional inputs for training. Original photos, generated image files, model weights and private review tools are excluded from the final release.
+The script checks the 2,130-image split, 17,864 decisions from 56 configurations, 112 metric rows and the follow-up across three seeds. It runs without a GPU or image downloads. [Reproduction instructions](docs/ReproduceFinal.md) explain the additional inputs for training. Original photos, model weights and private review tools are excluded.
 
 ## Study design
 
